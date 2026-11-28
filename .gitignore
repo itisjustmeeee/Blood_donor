@@ -26,3 +26,12 @@ replay_pid*
 .vscode/
 
 database.properties
+
+# Local environment variables
+.env
+!.env.example
+
+# Node and build outputs
+node_modules/
+dist/
+target/

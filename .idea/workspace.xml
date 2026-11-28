@@ -3,21 +3,35 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="auto" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="001732b0-3d5e-41f1-b03c-1ddab191f205" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/ui/JavaFxApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/ui/JavaFxApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/ui/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/ui/MainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql_script/blood_donor.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql_script/blood_donor.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/resources/database.properties" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/resources/database.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/target/classes/database.properties" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/classes/database.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/guide_javafx.md" beforeDir="false" afterPath="$PROJECT_DIR$/guide_javafx.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/kseni/Downloads/University/Progr_corp_systems_5_sem/Blood_donor" value="3Mem99YVIaqf9VSg73YgZFaO9A1" />
+    </persistenceIdMap>
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="118" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -28,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4121438845601866" />
-      <entry key="MS500" value="3.4430500265141744" />
-      <entry key="S2" value="6.066174149030178" />
-      <entry key="S5" value="7.113686960793687" />
-      <entry key="S10" value="7.535389543252603" />
-      <entry key="S30" value="8.344335056069315" />
-      <entry key="S60" value="12.461948774210766" />
-      <entry key="M2" value="31.272454710054205" />
-      <entry key="M5" value="102.12104423068182" />
-      <entry key="M10" value="208.02819227961433" />
-      <entry key="M15" value="291.0478093133449" />
-      <entry key="M30" value="494.86870670280854" />
-      <entry key="H1" value="1027.2441355805774" />
-      <entry key="H2" value="2109.4793331776946" />
-      <entry key="H4" value="3379.16517577068" />
-      <entry key="D1" value="6940.677859057437" />
-      <entry key="W1" value="15238.019741630515" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0000000156653992" />
+      <entry key="M10" value="1.0003711709369207" />
+      <entry key="M15" value="1.014700835631937" />
+      <entry key="M30" value="2.0975438590550275" />
+      <entry key="H1" value="30.349926553069103" />
+      <entry key="H2" value="325.45383582131507" />
+      <entry key="H4" value="1346.727881271842" />
+      <entry key="D1" value="6234.724718544039" />
+      <entry key="W1" value="15355.57769741757" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.776277248697203E-238" />
-      <entry key="S5" value="1.1793312627239498E-95" />
-      <entry key="S10" value="3.4341392847756694E-48" />
-      <entry key="S30" value="1.5087106934854846E-16" />
-      <entry key="S60" value="1.2282958493316892E-8" />
-      <entry key="M2" value="1.1082850938868137E-4" />
-      <entry key="M5" value="0.02617342738798949" />
-      <entry key="M10" value="0.16178203666658894" />
-      <entry key="M15" value="0.29690683738078566" />
-      <entry key="M30" value="0.5448915831436415" />
-      <entry key="H1" value="0.7381677201988992" />
-      <entry key="H2" value="0.8591668756425972" />
-      <entry key="H4" value="0.9269144241925862" />
-      <entry key="D1" value="1.3647850826099013" />
-      <entry key="W1" value="4.4431597651801304" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.2909245393130612E-260" />
+      <entry key="S30" value="2.345850252648209E-87" />
+      <entry key="S60" value="4.843397828640768E-44" />
+      <entry key="M2" value="2.200772098296588E-22" />
+      <entry key="M5" value="2.172851411756858E-9" />
+      <entry key="M10" value="4.661387172940761E-5" />
+      <entry key="M15" value="0.0012952930694223874" />
+      <entry key="M30" value="0.0363363153467683" />
+      <entry key="H1" value="0.21526747746966785" />
+      <entry key="H2" value="0.659838313667689" />
+      <entry key="H4" value="1.3283531950313126" />
+      <entry key="D1" value="2.9135581772417782" />
+      <entry key="W1" value="6.295557986434355" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.6967140304673002" />
-      <entry key="MS500" value="3.1991999445673343" />
-      <entry key="S2" value="5.989493287572757" />
-      <entry key="S5" value="7.08075929808537" />
-      <entry key="S10" value="7.518479608468888" />
-      <entry key="S30" value="8.338452085290804" />
-      <entry key="S60" value="12.458418747954333" />
-      <entry key="M2" value="31.269392845819226" />
-      <entry key="M5" value="102.14329990047516" />
-      <entry key="M10" value="208.18528381969256" />
-      <entry key="M15" value="291.34006064406344" />
-      <entry key="M30" value="495.4098038831367" />
-      <entry key="H1" value="1027.9793707055203" />
-      <entry key="H2" value="2110.336198642046" />
-      <entry key="H4" value="3380.090467136452" />
-      <entry key="D1" value="6942.042135361015" />
-      <entry key="W1" value="15242.462736033494" />
+      <entry key="MS100" value="0.8179020585577811" />
+      <entry key="MS500" value="0.9605948639534766" />
+      <entry key="S2" value="0.9899997047180724" />
+      <entry key="S5" value="0.9959878167538044" />
+      <entry key="S10" value="0.99799189212829" />
+      <entry key="S30" value="0.9993301821536553" />
+      <entry key="S60" value="0.999665034976044" />
+      <entry key="M2" value="0.9998325034604766" />
+      <entry key="M5" value="0.9999330158353149" />
+      <entry key="M10" value="1.0003838565482115" />
+      <entry key="M15" value="1.0159610147039408" />
+      <entry key="M30" value="2.133537710369446" />
+      <entry key="H1" value="30.563842521618106" />
+      <entry key="H2" value="326.111434161444" />
+      <entry key="H4" value="1348.0539027970897" />
+      <entry key="D1" value="6237.63735171514" />
+      <entry key="W1" value="15361.873015841471" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -90,6 +104,21 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3Jbpqw98dlk90zi7Y4GBoRIteko" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="LOCAL" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -104,6 +133,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;feature/javafx__interface&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/rovian/Blood_donor&quot;,
@@ -114,7 +144,7 @@
     &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;Console&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.mcpserver.settings&quot;
   },
   &quot;keyToStringList&quot;: {
     &quot;DatabaseDriversLRU&quot;: [
@@ -125,8 +155,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

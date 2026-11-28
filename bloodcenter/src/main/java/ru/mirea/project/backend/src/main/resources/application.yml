@@ -1,0 +1,38 @@
+spring:
+  config:
+    import: optional:classpath:database.properties
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:${db.url:jdbc:postgresql://localhost:5432/blood_donor}}
+    username: ${SPRING_DATASOURCE_USERNAME:${db.user:postgres}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${db.password:change-me}}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:replace-this-development-secret-with-at-least-32-characters}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

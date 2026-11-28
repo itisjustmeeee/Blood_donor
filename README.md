@@ -1,7 +1,45 @@
 # Blood donor application
 
-Рабочее консольное приложение находится в каталоге `bloodcenter`.<br>
+Рабочее консольное и JavaFX-приложение находятся в каталоге `bloodcenter`.<br>
 Оно использует пакетную структуру `ru.mirea.project`, PostgreSQL через JDBC и таблицы из classpath-ресурса `blood_donor.sql`.
+
+## Структура проекта
+
+- `bloodcenter` — исходное приложение (консоль + JavaFX + JDBC);
+- `bloodcenter/src/main/java/ru/mirea/project/backend` — Spring Boot REST API + Flyway + JWT;
+- `bloodcenter/src/main/java/ru/mirea/project/frontend` — React/Vite frontend;
+- `.env.example` — пример переменных окружения;
+- `.env` — локальные значения для запуска Docker Compose и backend.
+
+## Запуск REST backend и React frontend
+
+### Backend (локально)
+
+Backend подключается к базе `blood_donor` по параметрам из
+`bloodcenter/src/main/java/ru/mirea/project/backend/src/main/resources/database.properties`.
+Их можно переопределить переменными `SPRING_DATASOURCE_URL`,
+`SPRING_DATASOURCE_USERNAME` и `SPRING_DATASOURCE_PASSWORD`.
+
+```powershell
+Set-Location bloodcenter/src/main/java/ru/mirea/project/backend
+mvn spring-boot:run
+```
+
+Swagger UI: `http://127.0.0.1:8080/swagger-ui.html`.
+
+### Frontend (локально)
+
+```powershell
+Set-Location bloodcenter/src/main/java/ru/mirea/project/frontend
+npm install
+npm run dev
+```
+
+### Backend + PostgreSQL через Docker Compose
+
+```powershell
+docker compose --env-file .env -f bloodcenter/src/main/java/ru/mirea/project/backend/docker-compose.yml up --build
+```
 
 ## Подготовка базы данных
 
