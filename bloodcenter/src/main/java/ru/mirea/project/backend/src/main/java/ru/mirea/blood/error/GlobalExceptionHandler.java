@@ -9,7 +9,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import java.time.Instant;
-import java.util.*;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 	record ErrorBody(Instant timestamp, int status, String error, String message, String correlationId) {

@@ -31,6 +31,7 @@ public class AuthService {
 		refreshMs = ms;
 		audit = a;
 	}
+	@Transactional(noRollbackFor = ApiException.class)
 	public TokenResponse login(LoginRequest in) {
 		AppUser u = users.findByUsername(in.username())
 				.orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Неверный логин или пароль"));
@@ -64,16 +65,68 @@ public class AuthService {
 		return new TokenResponse(jwt.accessToken(u.getId(), u.getUsername(), roles), raw, "Bearer",
 				u.isTemporaryPassword(), roles);
 	}
+	@Transactional(noRollbackFor = ApiException.class)
 	public TokenResponse refresh(String raw) {
-		RefreshSession s = sessions.findByTokenHashAndRevokedFalse(hash(raw))
-				.orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Refresh-токен недействителен"));
-		if (s.getExpiresAt().isBefore(Instant.now()))
-			throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh-токен истёк");
-		s.setRevoked(true);
-		sessions.save(s);
-		return issue(s.getUser());
+    	if (raw == null || raw.isBlank()) {
+        	throw new ApiException(
+            	HttpStatus.UNAUTHORIZED,
+                "Refresh-токен не указан"
+        	);
+    	}
+
+    	RefreshSession session = sessions
+        	.findByTokenHashAndRevokedFalse(hash(raw))
+            .orElseThrow(() -> new ApiException(
+            	HttpStatus.UNAUTHORIZED,
+                "Refresh-токен недействителен"
+            ));
+
+    	Instant now = Instant.now();
+
+    	if (!session.getExpiresAt().isAfter(now)) {
+        	session.setRevoked(true);
+        	sessions.save(session);
+
+        	throw new ApiException(
+            	HttpStatus.UNAUTHORIZED,
+                "Refresh-токен истёк"
+        	);
+    	}
+
+    	AppUser user = session.getUser();
+
+    	if (!user.isActive()
+        	|| (user.getLockedUntil() != null
+            	&& user.getLockedUntil().isAfter(now))) {
+
+        	session.setRevoked(true);
+        	sessions.save(session);
+
+        	throw new ApiException(
+                HttpStatus.UNAUTHORIZED,
+                "Учётная запись отключена или заблокирована"
+        	);
+    	}
+
+    	if (user.getRoles() == null || user.getRoles().isEmpty()) {
+        	session.setRevoked(true);
+        	sessions.save(session);
+
+        	throw new ApiException(
+                HttpStatus.FORBIDDEN,
+                "У пользователя не назначена роль"
+        	);
+    	}
+    	session.setRevoked(true);
+    	sessions.save(session);
+
+    	return issue(user);
 	}
+
 	public void logout(String raw) {
+		if (raw == null || raw.isBlank()) {
+    		return;
+		}
 		sessions.findByTokenHashAndRevokedFalse(hash(raw)).ifPresent(s -> {
 			s.setRevoked(true);
 			sessions.save(s);

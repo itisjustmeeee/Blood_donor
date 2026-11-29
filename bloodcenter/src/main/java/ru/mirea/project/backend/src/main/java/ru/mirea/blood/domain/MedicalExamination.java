@@ -13,9 +13,9 @@ public class MedicalExamination {
 	@OneToOne(optional = false)
 	@JoinColumn(name = "request_uuid", referencedColumnName = "api_id", unique = true)
 	private DonationRequest request;
-	@ManyToOne
-	@JoinColumn(name = "doctor_uuid", referencedColumnName = "api_id")
-	private Donor doctor;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "doctor_uuid", referencedColumnName = "id")
+		private Doctor doctor;
 	@Column(name = "examination_date")
 	private LocalDate examinationDate;
 	private BigDecimal hemoglobin;
@@ -42,11 +42,11 @@ public class MedicalExamination {
 	public void setRequest(DonationRequest v) {
 		request = v;
 	}
-	public Donor getDoctor() {
-		return doctor;
+	public Doctor getDoctor() {
+    	return doctor;
 	}
-	public void setDoctor(Donor v) {
-		doctor = v;
+	public void setDoctor(Doctor doctor) {
+    	this.doctor = doctor;
 	}
 	public LocalDate getExaminationDate() {
 		return examinationDate;

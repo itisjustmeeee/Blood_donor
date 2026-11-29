@@ -28,12 +28,13 @@ public class AppUserDetails implements UserDetails {
 		return u.getUsername();
 	}
 	@Override
-	public boolean isEnabled() {
-		return u.isActive() && u.getLockedUntil() == null;
+		public boolean isEnabled() {
+    		return u.isActive();
 	}
 	@Override
 	public boolean isAccountNonLocked() {
-		return u.getLockedUntil() == null || u.getLockedUntil().isBefore(java.time.Instant.now());
+    	return u.getLockedUntil() == null
+        	|| !u.getLockedUntil().isAfter(java.time.Instant.now());
 	}
 	@Override
 	public boolean isAccountNonExpired() {

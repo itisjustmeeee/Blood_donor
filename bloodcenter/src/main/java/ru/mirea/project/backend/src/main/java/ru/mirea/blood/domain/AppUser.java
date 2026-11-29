@@ -1,50 +1,52 @@
 package ru.mirea.blood.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "donor")
+@Table(name = "users")
 public class AppUser {
 
     @Id
-    @Column(name = "api_id")
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "full_name", nullable = false)
-    private String fullName;
-
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "username", nullable = false, unique = true, length = 100)
     private String username;
 
-    @Column(name = "password_hash")
+    @Column(name = "full_name", nullable = false, length = 150)
+    private String fullName;
+
+    @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
-    @Column(name = "role_text")
-    private String roleText;
-
+    @Column(nullable = false)
     private boolean active = true;
 
-    @Column(name = "temporary_password")
-    private boolean temporaryPassword;
+    @Column(name = "temporary_password", nullable = false)
+    private boolean temporaryPassword = false;
 
-    @Column(name = "failed_attempts")
-    private int failedAttempts;
+    @Column(name = "failed_attempts", nullable = false)
+    private int failedAttempts = 0;
 
     @Column(name = "locked_until")
     private Instant lockedUntil;
 
-    @Column(name = "created_at")
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "user_roles",
+        joinColumns = @JoinColumn(name = "user_id"),
+        inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<Role> roles = new HashSet<>();
+
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = false)
     private Instant updatedAt = Instant.now();
 
     @Version
@@ -82,14 +84,6 @@ public class AppUser {
         this.passwordHash = passwordHash;
     }
 
-    public String getRoleText() {
-        return roleText;
-    }
-
-    public void setRoleText(String roleText) {
-        this.roleText = roleText;
-    }
-
     public boolean isActive() {
         return active;
     }
@@ -122,6 +116,14 @@ public class AppUser {
         this.lockedUntil = lockedUntil;
     }
 
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles == null ? new HashSet<>() : new HashSet<>(roles);
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -136,19 +138,5 @@ public class AppUser {
 
     public long getVersion() {
         return version;
-    }
-
-    public Set<Role> getRoles() {
-        Set<Role> roles = new HashSet<>();
-        String role = "doctor".equalsIgnoreCase(roleText) || "ROLE_ADMIN".equals(roleText)
-                ? "ROLE_ADMIN" : "ROLE_DONOR";
-        roles.add(new Role(role));
-        return roles;
-    }
-
-    public void setRoles(Set<Role> roles) {
-        boolean doctor = roles != null && roles.stream()
-                .anyMatch(role -> "ROLE_ADMIN".equals(role.getName()) || "ROLE_DOCTOR".equals(role.getName()));
-        roleText = doctor ? "doctor" : "donor";
     }
 }

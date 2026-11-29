@@ -16,19 +16,48 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 		this.users = users;
 	}
 	@Override
-	protected void doFilterInternal(HttpServletRequest r, HttpServletResponse s, FilterChain chain)
-			throws ServletException, IOException {
-		String h = r.getHeader("Authorization");
-		if (h != null && h.startsWith("Bearer ")) {
-			try {
-				String subject = jwt.parse(h.substring(7)).getPayload().getSubject();
-				var details = (AppUserDetails) users.loadUserByUsername(subject);
-				var auth = new UsernamePasswordAuthenticationToken(details, null, details.getAuthorities());
-				SecurityContextHolder.getContext().setAuthentication(auth);
-			} catch (Exception ignored) {
-				SecurityContextHolder.clearContext();
-			}
-		}
-		chain.doFilter(r, s);
+	protected void doFilterInternal(
+    	HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain chain
+	) throws ServletException, IOException {
+
+    	String header = request.getHeader("Authorization");
+
+    	if (header != null && header.startsWith("Bearer ")) {
+        	try {
+            	var claims = jwt.parse(header.substring(7)).getPayload();
+
+            	String username = claims.getSubject();
+            	String userId = claims.get("uid", String.class);
+
+            	if (username == null || userId == null) {
+                	throw new IllegalArgumentException("JWT не содержит идентификатор пользователя");
+            	}
+
+            	var details = (AppUserDetails) users.loadUserByUsername(username);
+
+            	if (!details.getId().toString().equals(userId)) {
+                	throw new IllegalArgumentException("Идентификатор пользователя не совпадает");
+            	}
+
+            	if (!details.isEnabled() || !details.isAccountNonLocked()) {
+                	throw new IllegalArgumentException("Учётная запись отключена или заблокирована");
+            	}
+
+            	var authentication = new UsernamePasswordAuthenticationToken(
+                	details,
+                    null,
+                    details.getAuthorities()
+            	);
+
+            	SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        	} catch (Exception ex) {
+            	SecurityContextHolder.clearContext();
+        	}
+    	}
+
+    	chain.doFilter(request, response);
 	}
 }

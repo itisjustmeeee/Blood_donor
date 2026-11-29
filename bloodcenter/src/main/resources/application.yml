@@ -1,10 +1,12 @@
 spring:
   config:
     import: optional:classpath:database.properties
+
   datasource:
-    url: ${SPRING_DATASOURCE_URL:${db.url:jdbc:postgresql://localhost:5432/blood_donor}}
+    url: ${SPRING_DATASOURCE_URL:${db.url:jdbc:postgresql://localhost:5432/PKS_base}}
     username: ${SPRING_DATASOURCE_USERNAME:${db.user:postgres}}
-    password: ${SPRING_DATASOURCE_PASSWORD:${db.password:change-me}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${db.password:Hq93Lpsf5Vc}}
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -13,6 +15,7 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
   flyway:
     enabled: true
     baseline-on-migrate: true

@@ -8,6 +8,8 @@ import ru.mirea.blood.dto.*;
 import ru.mirea.blood.error.ApiException;
 import ru.mirea.blood.filter.DonationRequestSpecification;
 import ru.mirea.blood.repository.*;
+import ru.mirea.blood.security.CurrentUser;
+
 import org.springframework.http.HttpStatus;
 import java.time.Instant;
 import java.util.*;
@@ -27,8 +29,23 @@ public class ItemService {
 		notes = n;
 		audit = a;
 	}
-	public DonationRequest getEntity(UUID id) {
-		return requests.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Заявка не найдена"));
+	private DonationRequest getEntity(UUID id) {
+    	DonationRequest request = requests.findById(id)
+        	.orElseThrow(() -> new ApiException(
+            	HttpStatus.NOT_FOUND,
+                "Заявка не найдена"
+            ));
+
+    	checkRequestAccess(request);
+
+    	return request;
+	}
+	public ItemDto get(UUID id) {
+    	DonationRequest request = getEntity(id);
+    	return toDto(request);
+	}
+	public void assertCanAccess(UUID id) {
+    	getEntity(id);
 	}
 	public ItemDto toDto(DonationRequest r) {
 		String bg = r.getDonor().getBloodGroup() == null ? null : r.getDonor().getBloodGroup().getCode();
@@ -41,26 +58,133 @@ public class ItemService {
 	@Transactional(readOnly = true)
 	public Page<ItemDto> list(String q, String status, Boolean urgent, Boolean archived, String priority, String tag,
 			Integer minVolume, Integer maxVolume, String sort, int page, int size) {
+
+		if (minVolume != null && maxVolume != null && minVolume > maxVolume) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"Минимальный объём не может превышать максимальный"
+    		);
+		}
+		
 		size = Math.min(Math.max(size, 1), 100);
-		String[] s = (sort == null || sort.isBlank()) ? new String[]{"createdAt", "desc"} : sort.split(",", -1);
-		String field = List.of("externalCode", "donationDate", "status", "priorityScore", "bloodVolumeGoal",
-				"createdAt", "updatedAt").contains(s[0]) ? s[0] : "createdAt";
-		Pageable p = PageRequest.of(Math.max(page, 0), size,
-				org.springframework.data.domain.Sort.Direction.fromString(s.length > 1 ? s[1] : "desc"), field);
+		String[] s = (sort == null || sort.isBlank())
+        	? new String[]{"createdAt", "desc"}
+        	: sort.split(",", -1);
+
+		if (s.length > 2) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"Некорректный параметр сортировки"
+    		);
+		}
+
+		String field = List.of(
+        	"externalCode",
+        	"donationDate",
+        	"status",
+        	"priorityScore",
+        	"bloodVolumeGoal",
+        	"createdAt",
+        	"updatedAt"
+		).contains(s[0]) ? s[0] : "createdAt";
+
+		String direction = s.length > 1
+        	? s[1].trim().toLowerCase()
+        	: "desc";
+
+		if (!direction.equals("asc") && !direction.equals("desc")) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"Направление сортировки должно быть asc или desc"
+    		);
+		}
+
+		Pageable p = PageRequest.of(
+        	Math.max(page, 0),
+        	Math.min(Math.max(size, 1), 100),
+        	direction.equals("asc")
+                ? Sort.Direction.ASC
+                : Sort.Direction.DESC,
+        	field
+		);
 		Specification<DonationRequest> spec = DonationRequestSpecification.search(q, status, urgent, archived, priority,
 				tag, minVolume, maxVolume);
+
+		var details = CurrentUser.details();
+
+		if (details == null) {
+    		throw new ApiException(
+        		HttpStatus.UNAUTHORIZED,
+        		"Требуется авторизация"
+    		);
+		}
+
+		boolean privileged = details.getAuthorities().stream()
+    		.anyMatch(a ->
+        		a.getAuthority().equals("ROLE_ADMIN")
+        		|| a.getAuthority().equals("ROLE_EDITOR")
+    		);
+
+		if (!privileged) {
+    		spec = spec.and((root, query, cb) ->
+        		cb.equal(
+            		root.get("donor").get("user").get("id"),
+            		details.getId()
+        		)
+    		);
+		}
+		
 		return requests.findAll(spec, p).map(this::toDto);
 	}
 	public ItemDto create(ItemRequest in) {
-		if (requests.existsByExternalCode(in.externalCode()))
-			throw new ApiException(HttpStatus.CONFLICT, "Внешний код уже используется");
+		var details = CurrentUser.details();
+
+		if (details == null) {
+    		throw new ApiException(
+            	HttpStatus.UNAUTHORIZED,
+           	 	"Требуется авторизация"
+    		);
+		}
+
+		String externalCode = in.externalCode().trim();
+
+		if (requests.existsByExternalCode(externalCode)) {
+    		throw new ApiException(
+            	HttpStatus.CONFLICT,
+            	"Внешний код уже используется"
+    		);
+		}
 		Donor d = donors.findById(in.donorId())
 				.orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Донор не найден"));
+
+		if (!d.isActive()) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"Нельзя создать заявку для неактивного донора"
+    		);
+		}
+
+		boolean privileged = details.getAuthorities().stream()
+    		.anyMatch(a ->
+        		a.getAuthority().equals("ROLE_ADMIN")
+        		|| a.getAuthority().equals("ROLE_EDITOR")
+    		);
+
+		if (!privileged && (
+        	d.getUser() == null ||
+        	!Objects.equals(d.getUser().getId(), details.getId())
+		)) {
+    		throw new ApiException(
+        		HttpStatus.FORBIDDEN,
+        		"Нельзя создать заявку от имени другого донора"
+    		);
+		}
+		
 		if (d.getAge() < 18 || d.getWeight() < 50)
 			throw new ApiException(HttpStatus.BAD_REQUEST,
 					"К донации допускаются доноры старше 18 лет и весом не менее 50 кг");
 		DonationRequest r = new DonationRequest();
-		r.setExternalCode(in.externalCode());
+		r.setExternalCode(externalCode);
 		r.setDonor(d);
 		r.setDonationDate(in.donationDate());
 		r.setStatus(in.status());
@@ -75,10 +199,63 @@ public class ItemService {
 	}
 	public ItemDto update(UUID id, ItemRequest in) {
 		DonationRequest r = getEntity(id);
-		if (in.version() != null && in.version() != r.getVersion())
-			throw new ApiException(HttpStatus.CONFLICT, "Запись была измен��на другим пользователем");
+
+		String newExternalCode = in.externalCode().trim();
+
+		if (!newExternalCode.equals(r.getExternalCode())
+        		&& requests.existsByExternalCode(newExternalCode)) {
+    		throw new ApiException(
+            	HttpStatus.CONFLICT,
+            	"Внешний код уже используется"
+    		);
+		}
+
+		if (in.version() == null) {
+    		throw new ApiException(
+        		HttpStatus.BAD_REQUEST,
+        		"Необходимо передать версию записи"
+    		);
+		}
+		if (in.version() != r.getVersion()) {
+    		throw new ApiException(
+            	HttpStatus.CONFLICT,
+            		"Запись уже была изменена. Обновите данные"
+    		);
+		}
 		Donor d = donors.findById(in.donorId())
 				.orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Донор не найден"));
+
+		if (!d.isActive()) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"Нельзя создать заявку для неактивного донора"
+    		);
+		}
+
+		if (d.getAge() < 18 || d.getWeight() < 50) {
+    		throw new ApiException(
+            	HttpStatus.BAD_REQUEST,
+            	"К донации допускаются доноры старше 18 лет и весом не менее 50 кг"
+    		);
+		}
+
+		var details = CurrentUser.details();
+
+		boolean privileged = details.getAuthorities().stream()
+        	.anyMatch(a ->
+                a.getAuthority().equals("ROLE_ADMIN")
+                || a.getAuthority().equals("ROLE_EDITOR")
+        	);
+
+		if (!privileged && (
+        	d.getUser() == null
+        	|| !Objects.equals(d.getUser().getId(), details.getId())
+		)) {
+    		throw new ApiException(
+            	HttpStatus.FORBIDDEN,
+            	"Нельзя изменить владельца заявки на другого донора"
+    		);
+		}
 		r.setDonor(d);
 		r.setDonationDate(in.donationDate());
 		r.setStatus(in.status());
@@ -88,23 +265,33 @@ public class ItemService {
 		r.setDescription(in.description());
 		r.setUpdatedAt(Instant.now());
 		applyTags(r, in.tags());
+		r.setExternalCode(newExternalCode);
 		r = requests.save(r);
 		audit("UPDATE", "DONATION_REQUEST", r.getId(), "Изменена заявка " + r.getExternalCode());
 		return toDto(r);
 	}
 	private void applyTags(DonationRequest r, Set<String> names) {
-		r.getTags().clear();
-		if (names != null)
-			for (String n : names) {
-				if (n == null || n.isBlank())
-					continue;
-				Tag t = tags.findByNameIgnoreCase(n.trim()).orElseGet(() -> {
-					Tag x = new Tag();
-					x.setName(n.trim());
-					return tags.save(x);
-				});
-				r.getTags().add(t);
-			}
+    	if (names == null) {
+        	return;
+    	}
+
+    	r.getTags().clear();
+
+    	for (String n : names) {
+        	if (n == null || n.isBlank()) {
+            	continue;
+        	}
+
+        	String name = n.trim();
+
+        	Tag t = tags.findByNameIgnoreCase(name).orElseGet(() -> {
+            	Tag x = new Tag();
+            	x.setName(name);
+            	return tags.save(x);
+        	});
+
+        	r.getTags().add(t);
+    	}
 	}
 	public void archive(UUID id) {
 		DonationRequest r = getEntity(id);
@@ -186,5 +373,37 @@ public class ItemService {
 		r.setEntityUuid(id);
 		r.setDescription(description);
 		audit.save(r);
+	}
+	private void checkRequestAccess(DonationRequest request) {
+    	var details = ru.mirea.blood.security.CurrentUser.details();
+
+    	if (details == null) {
+        	throw new ApiException(
+                HttpStatus.UNAUTHORIZED,
+                "Требуется авторизация"
+        	);
+    	}
+
+    	boolean privileged = details.getAuthorities().stream()
+        	.anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")
+                || a.getAuthority().equals("ROLE_EDITOR"));
+
+    	if (privileged) {
+        	return;
+    	}
+
+    	boolean owner = request.getDonor() != null
+            && request.getDonor().getUser() != null
+            && Objects.equals(
+                request.getDonor().getUser().getId(),
+                details.getId()
+            );
+
+    	if (!owner) {
+        	throw new ApiException(
+                HttpStatus.NOT_FOUND,
+                "Заявка не найдена"
+        	);
+    	}
 	}
 }

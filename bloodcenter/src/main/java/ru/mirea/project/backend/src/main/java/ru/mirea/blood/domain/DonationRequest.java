@@ -1,43 +1,74 @@
 package ru.mirea.blood.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
 import java.time.*;
 import java.util.*;
 
 @Entity
 @Table(name = "donation_request")
 public class DonationRequest {
+	
 	@Id
 	@GeneratedValue
 	@Column(name = "api_id")
 	private UUID id;
 
-	@Column(name = "external_code", nullable = false, unique = true)
+	@Column(name = "external_code", nullable = false, unique = true, length = 50)
 	private String externalCode;
-	@ManyToOne(optional = false)
+
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "donor_uuid", referencedColumnName = "api_id")
 	private Donor donor;
+
 	@Column(name = "donation_date", nullable = false)
 	private LocalDate donationDate;
-	@Column(nullable = false)
+
+	@Column(name = "status", nullable = false, length = 30)
 	private String status = "created";
+
+	@Column(name = "urgent", nullable = false)
 	private boolean urgent;
-	@Column(name = "priority_score")
+
+	@Column(name = "priority_score", nullable = false)
+	@Min(0)
+	@jakarta.validation.constraints.Max(100)
 	private int priorityScore;
-	@Column(name = "blood_volume_goal")
+
+	@Column(name = "blood_volume_goal", nullable = false)
+	@Min(1)
+	@Max(450)
 	private int bloodVolumeGoal = 450;
+
+	@Column(name = "description", length = 500)
 	private String description;
+
+	@Column(name = "archived", nullable = false)
 	private boolean archived;
-	@Column(name = "created_at")
+
+	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt = Instant.now();
-	@Column(name = "updated_at")
+
+	@Column(name = "updated_at", nullable = false)
 	private Instant updatedAt = Instant.now();
+
 	@Version
+	@Column(name = "version", nullable = false)
 	private long version;
 
 	@ManyToMany
-	@JoinTable(name = "donation_request_tags", joinColumns = @JoinColumn(name = "request_id"), inverseJoinColumns = @JoinColumn(name = "tag_id"))
+	@JoinTable(
+    	name = "donation_request_tags",
+    	joinColumns = @JoinColumn(
+        	name = "request_id",
+        	referencedColumnName = "api_id"
+    	),
+    	inverseJoinColumns = @JoinColumn(name = "tag_id")
+	)
 	private Set<Tag> tags = new HashSet<>();
+
 
 	public UUID getId() {
 		return id;
@@ -101,6 +132,10 @@ public class DonationRequest {
 	}
 	public Instant getCreatedAt() {
 		return createdAt;
+	}
+	@PreUpdate
+	protected void onUpdate() {
+    	updatedAt = Instant.now();
 	}
 	public Instant getUpdatedAt() {
 		return updatedAt;

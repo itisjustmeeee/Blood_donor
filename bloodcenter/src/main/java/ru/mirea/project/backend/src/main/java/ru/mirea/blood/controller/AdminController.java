@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import ru.mirea.blood.domain.AppUser;
 import ru.mirea.blood.domain.Role;
 import ru.mirea.blood.dto.UserDto;
+import ru.mirea.blood.repository.RoleRepository;
 import ru.mirea.blood.repository.UserRepository;
 import ru.mirea.blood.service.AuditService;
 
@@ -25,11 +26,13 @@ public class AdminController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final AuditService audits;
+    private final RoleRepository roles;
 
-    public AdminController(UserRepository users, PasswordEncoder encoder, AuditService audits) {
+    public AdminController(UserRepository users, PasswordEncoder encoder, AuditService audits, RoleRepository roles) {
         this.users = users;
         this.encoder = encoder;
         this.audits = audits;
+        this.roles = roles;
     }
 
     @GetMapping("/users")
@@ -54,12 +57,40 @@ public class AdminController {
             user.setActive(Boolean.parseBoolean(String.valueOf(body.get("active"))));
         }
         if (body.containsKey("roles")) {
-            Set<Role> roles = new java.util.HashSet<>();
-            for (Object roleName : (List<?>) body.get("roles")) {
-                roles.add(new Role(String.valueOf(roleName)));
+            if (!(body.get("roles") instanceof List<?> roleNames)) {
+                throw new IllegalArgumentException("Некорректный формат ролей");
             }
-            user.setRoles(roles);
+
+            Set<Role> assignedRoles = new java.util.HashSet<>();
+
+            for (Object value : roleNames) {
+                String name = String.valueOf(value);
+
+                if (!Set.of(
+                    "ROLE_DONOR",
+                    "ROLE_EDITOR",
+                    "ROLE_ADMIN"
+                ).contains(name)) {
+                    throw new IllegalArgumentException("Недопустимая роль: " + name);
+                }
+
+                Role role = roles.findByName(name)
+                    .orElseThrow(() -> new IllegalStateException(
+                        "Роль отсутствует в БД: " + name
+                    ));
+
+                assignedRoles.add(role);
+            }
+
+            if (assignedRoles.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Пользователю необходимо назначить хотя бы одну роль"
+                );
+            }
+
+            user.setRoles(assignedRoles);
         }
+
         user = users.save(user);
         return toDto(user);
     }
