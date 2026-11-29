@@ -1,0 +1,10 @@
+
+.env
+.env.*
+.git
+.gitignore
+target/
+.idea/
+.vscode/
+*.iml
+bloodcenter_backup.dump

@@ -35,3 +35,4 @@ database.properties
 node_modules/
 dist/
 target/
+bloodcenter/tagret/

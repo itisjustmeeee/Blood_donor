@@ -12,6 +12,11 @@ public class AuthController {
 	public AuthController(AuthService auth) {
 		this.auth = auth;
 	}
+	@PostMapping("/register")
+	@ResponseStatus(org.springframework.http.HttpStatus.CREATED)
+	public UserDto register(@Valid @RequestBody RegisterRequest request) {
+    	return auth.register(request);
+	}
 	@PostMapping("/login")
 	public TokenResponse login(@Valid @RequestBody LoginRequest r) {
 		return auth.login(r);

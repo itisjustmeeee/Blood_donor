@@ -248,10 +248,6 @@ public class ItemController {
     		note.setPinned(body.pinned());
 		}
 
-		note.setUpdatedAt(java.time.Instant.now());
-
-        note.setPinned(Boolean.TRUE.equals(body.pinned()));
-
         note = noteRepo.save(note);
 
         return new NoteDto(

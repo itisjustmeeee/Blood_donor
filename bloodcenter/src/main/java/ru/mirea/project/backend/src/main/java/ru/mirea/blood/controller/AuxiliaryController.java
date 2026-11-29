@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import ru.mirea.blood.dto.DonorDto;
+
 @RestController
 @CrossOrigin(origins = "*")
 public class AuxiliaryController {
@@ -39,11 +41,32 @@ public class AuxiliaryController {
 
     // Просмотр доноров: EDITOR и ADMIN
 
+    
     @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
     @GetMapping("/api/donors")
-    public List<Donor> donorList() {
-        return donors.findAll();
+    public List<DonorDto> donorList() {
+        return donors.findAll().stream()
+            .map(donor -> new DonorDto(
+                donor.getId(),
+                donor.getFullName(),
+                donor.getAge(),
+                donor.getEmail(),
+                donor.getGender(),
+                donor.getWeight(),
+                donor.getBloodGroup() != null
+                    ? donor.getBloodGroup().getCode()
+                    : null,
+                donor.getBloodGroup() != null
+                    ? donor.getBloodGroup().getName()
+                    : null,
+                donor.isActive(),
+                donor.getCreatedAt(),
+                donor.getUpdatedAt(),
+                donor.getVersion()
+            ))
+            .toList();
     }
+
 
     // Создание донора: только ADMIN
 

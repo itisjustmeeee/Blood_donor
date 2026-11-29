@@ -1,3 +1,4 @@
+ru\mirea\blood\dto\UpdateUserRequest.class
 ru\mirea\blood\dto\TokenResponse.class
 ru\mirea\blood\repository\AuditRepository.class
 ru\mirea\blood\security\AppUserDetails.class
@@ -8,11 +9,16 @@ ru\mirea\blood\error\GlobalExceptionHandler.class
 ru\mirea\blood\repository\RoleRepository.class
 ru\mirea\blood\repository\RefreshSessionRepository.class
 ru\mirea\blood\controller\ItemController.class
+ru\mirea\blood\dto\CreateUserRequest.class
+ru\mirea\blood\dto\TagDto.class
 ru\mirea\blood\config\OpenApiConfig.class
 ru\mirea\blood\dto\NoteDto.class
+ru\mirea\blood\dto\CreatedUserResponse.class
 ru\mirea\blood\security\PasswordPolicy.class
 ru\mirea\blood\config\SecurityConfig.class
+ru\mirea\blood\controller\TagController.class
 ru\mirea\blood\repository\ItemNoteRepository.class
+ru\mirea\blood\dto\RegisterRequest.class
 ru\mirea\blood\repository\BloodGroupRepository.class
 ru\mirea\blood\service\AuthService.class
 ru\mirea\blood\error\ApiException.class
@@ -29,8 +35,10 @@ ru\mirea\blood\domain\BloodBatch.class
 ru\mirea\blood\security\CurrentUser.class
 ru\mirea\blood\controller\AuxiliaryController.class
 ru\mirea\blood\domain\ItemNote.class
+ru\mirea\blood\dto\TagRequest.class
 ru\mirea\blood\domain\Role.class
 ru\mirea\blood\repository\DonationRequestRepository.class
+ru\mirea\blood\dto\AuditDto.class
 ru\mirea\blood\dto\LoginRequest.class
 ru\mirea\blood\domain\RefreshSession.class
 ru\mirea\blood\repository\DonationRepository.class
@@ -40,6 +48,7 @@ ru\mirea\blood\security\JwtService.class
 ru\mirea\blood\repository\MedicalExaminationRepository.class
 ru\mirea\blood\security\AppUserDetailsService.class
 ru\mirea\blood\dto\BulkRequest.class
+ru\mirea\blood\dto\DonorDto.class
 ru\mirea\blood\error\GlobalExceptionHandler$ErrorBody.class
 ru\mirea\blood\controller\AdminController.class
 ru\mirea\blood\filter\JwtAuthenticationFilter.class

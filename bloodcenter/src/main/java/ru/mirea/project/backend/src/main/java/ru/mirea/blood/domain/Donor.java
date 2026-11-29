@@ -23,6 +23,9 @@ public class Donor {
 
     private int age;
 
+	@Column(name = "email", nullable = false)
+	private String email;
+
     @Column(name = "gender_text")
     private String gender;
 
@@ -66,6 +69,14 @@ public class Donor {
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
+
+	public String getEmail() {
+    	return email;
+	}
+
+	public void setEmail(String email) {
+    	this.email = email;
+	}
 
     public int getAge() {
         return age;

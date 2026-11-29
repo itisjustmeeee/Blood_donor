@@ -10,12 +10,38 @@ public class AuditService {
 	public AuditService(AuditRepository repo) {
 		this.repo = repo;
 	}
+	
 	@Transactional(readOnly = true)
 	public Page<AuditRecord> list(int page, int size, String sort) {
-		size = Math.min(Math.max(size, 1), 100);
-		String[] s = (sort == null || sort.isBlank()) ? new String[]{"createdAt", "desc"} : sort.split(",", -1);
-		String f = java.util.List.of("createdAt", "eventType", "entityType").contains(s[0]) ? s[0] : "createdAt";
-		return repo.findAll(PageRequest.of(Math.max(page, 0), size,
-				org.springframework.data.domain.Sort.Direction.fromString(s.length > 1 ? s[1] : "desc"), f));
+    	size = Math.min(Math.max(size, 1), 100);
+    	page = Math.max(page, 0);
+
+    	String[] parts = (sort == null || sort.isBlank())
+            ? new String[]{"createdAt", "desc"}
+            : sort.split(",", -1);
+
+    	String field = parts[0];
+
+    	if (!java.util.List.of(
+            "createdAt",
+            "eventType",
+            "entityType"
+    	).contains(field)) {
+        	field = "createdAt";
+    	}
+
+    	Sort.Direction direction =
+            parts.length > 1 && "asc".equalsIgnoreCase(parts[1])
+                ? Sort.Direction.ASC
+                : Sort.Direction.DESC;
+
+    	Pageable pageable = PageRequest.of(
+            page,
+            size,
+            Sort.by(direction, field)
+    	);
+
+    	return repo.findAll(pageable);
 	}
+
 }

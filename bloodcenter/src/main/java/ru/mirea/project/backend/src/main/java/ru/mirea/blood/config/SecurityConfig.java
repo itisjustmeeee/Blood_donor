@@ -40,7 +40,8 @@ public class SecurityConfig {
                 // Авторизация
                 .requestMatchers(
                     "/api/auth/login",
-                    "/api/auth/refresh"
+    				"/api/auth/register",
+    				"/api/auth/refresh"
                 ).permitAll()
 
                 // Проверка состояния приложения

@@ -9,19 +9,32 @@ public class AuditRecord {
 	@GeneratedValue
 	@Column(columnDefinition = "uuid")
 	private UUID id;
-	@Column(name = "correlation_id")
-	private String correlationId;
 	@Column(name = "user_id")
 	private UUID userId;
-	@Column(name = "event_type", nullable = false)
-	private String eventType;
-	@Column(name = "entity_type", nullable = false)
-	private String entityType;
 	@Column(name = "entity_uuid")
 	private UUID entityUuid;
+
+	@Column(name = "correlation_id", length = 100)
+	private String correlationId;
+
+	@Column(name = "event_type", nullable = false, length = 50)
+	private String eventType;
+
+	@Column(name = "entity_type", nullable = false, length = 100)
+	private String entityType;
+
+	@Column(name = "description", length = 1000)
 	private String description;
-	@Column(name = "created_at")
+
+	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt = Instant.now();
+
+	@PrePersist
+	public void onCreate() {
+    	if (createdAt == null) {
+        	createdAt = Instant.now();
+    	}
+	}
 	public UUID getId() {
 		return id;
 	}

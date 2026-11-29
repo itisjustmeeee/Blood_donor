@@ -22,14 +22,91 @@ public class AuthService {
 	private final JwtService jwt;
 	private final long refreshMs;
 	private final AuditRepository audit;
-	public AuthService(UserRepository u, RefreshSessionRepository s, PasswordEncoder e, JwtService j,
-			@Value("${app.jwt.refresh-expiration-ms:604800000}") long ms, AuditRepository a) {
-		users = u;
-		sessions = s;
-		encoder = e;
-		jwt = j;
-		refreshMs = ms;
-		audit = a;
+	private final DonorRepository donors;
+	private final RoleRepository roles;
+	public AuthService(
+        UserRepository u,
+        RefreshSessionRepository s,
+        PasswordEncoder e,
+        JwtService j,
+        @Value("${app.jwt.refresh-expiration-ms:604800000}") long ms,
+        AuditRepository a,
+        DonorRepository d,
+        RoleRepository r
+	) {
+    	users = u;
+    	sessions = s;
+    	encoder = e;
+    	jwt = j;
+    	refreshMs = ms;
+    	audit = a;
+    	donors = d;
+    	roles = r;
+	}
+	public UserDto register(RegisterRequest in) {
+
+    	String username = in.username().trim().toLowerCase();
+    	String fullName = in.fullName().trim();
+
+    	if (users.existsByUsername(username)) {
+        	throw new ApiException(
+            	HttpStatus.CONFLICT,
+            	"Пользователь с таким email уже существует"
+        	);
+    	}
+
+    	validatePassword(in.password());
+
+    	Role donorRole = roles.findByName("ROLE_DONOR")
+        	.orElseThrow(() -> new IllegalStateException(
+            	"В базе данных отсутствует роль ROLE_DONOR"
+        	));
+
+    	AppUser user = new AppUser();
+    	user.setUsername(username);
+    	user.setFullName(fullName);
+    	user.setPasswordHash(encoder.encode(in.password()));
+    	user.setActive(true);
+    	user.setTemporaryPassword(false);
+    	user.setFailedAttempts(0);
+    	user.setRoles(Set.of(donorRole));
+    	user.setUpdatedAt(Instant.now());
+
+    	user = users.save(user);
+
+    	Donor donor = new Donor();
+    	donor.setUser(user);
+    	donor.setFullName(fullName);
+		donor.setEmail(username);
+    	donor.setAge(in.age());
+    	donor.setGender(
+        	in.gender() == null ? null : in.gender().trim()
+    	);
+    	donor.setWeight(in.weight());
+    	donor.setActive(true);
+    	donor.setUpdatedAt(Instant.now());
+
+    	donors.save(donor);
+
+    	AuditRecord record = new AuditRecord();
+    	record.setUserId(user.getId());
+    	record.setEventType("REGISTER");
+    	record.setEntityType("USER");
+    	record.setEntityUuid(user.getId());
+    	record.setDescription("Регистрация нового пользователя");
+
+    	audit.save(record);
+
+    	return new UserDto(
+        	user.getId(),
+        	user.getUsername(),
+        	user.getFullName(),
+        	user.isActive(),
+        	user.isTemporaryPassword(),
+        	user.getRoles().stream()
+            	.map(Role::getName)
+            	.collect(java.util.stream.Collectors.toSet())
+    	);
 	}
 	@Transactional(noRollbackFor = ApiException.class)
 	public TokenResponse login(LoginRequest in) {

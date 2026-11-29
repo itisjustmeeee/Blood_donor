@@ -355,7 +355,7 @@ public class ItemService {
 	}
 	public List<NoteDto> notes(UUID id) {
 		getEntity(id);
-		return notes.findByRequestIdOrderByPinnedDescCreatedAtDesc(id).stream()
+		return notes.findByRequest_IdOrderByPinnedDescCreatedAtDesc(id).stream()
 				.map(n -> new NoteDto(n.getId(), n.getAuthor() == null ? null : n.getAuthor().getId(),
 						n.getAuthor() == null ? null : n.getAuthor().getFullName(), n.getText(), n.isPinned(),
 						n.getCreatedAt(), n.getUpdatedAt()))
