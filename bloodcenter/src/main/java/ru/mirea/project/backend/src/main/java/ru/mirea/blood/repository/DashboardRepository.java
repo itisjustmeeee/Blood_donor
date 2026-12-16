@@ -25,7 +25,7 @@ public interface DashboardRepository extends JpaRepository<ru.mirea.blood.domain
 	List<Object[]> countRequestsByTag();
 
 
-// Динамика создания заявок за период
+	// Динамика создания заявок за период
 	@Query(value = """
     	SELECT CAST(created_at AS date), COUNT(*)
     	FROM donation_request
