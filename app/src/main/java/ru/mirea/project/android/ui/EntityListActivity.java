@@ -88,6 +88,7 @@ public final class EntityListActivity extends AppCompatActivity
     private Button createButton;
     private DonationRequestAdapter adapter;
     private boolean canEdit;
+    private boolean canUseCsv;
     private boolean bulkInProgress;
     private boolean isLoading;
     private boolean hasMorePages;
@@ -105,6 +106,7 @@ public final class EntityListActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_entity_list);
         canEdit = hasEditingRole();
+        canUseCsv = canEdit || SessionManager.getInstance(getApplicationContext()).hasRole("DONOR");
         bindViews();
         registerFileLaunchers();
         setupFilters(savedInstanceState);
@@ -270,9 +272,9 @@ public final class EntityListActivity extends AppCompatActivity
         findViewById(R.id.entity_bulk_archive).setOnClickListener(view ->
                 performBulk("archive", null, null));
         findViewById(R.id.entity_import_csv_button).setVisibility(
-                canEdit ? View.VISIBLE : View.GONE);
+                canUseCsv ? View.VISIBLE : View.GONE);
         findViewById(R.id.entity_export_csv_button).setVisibility(
-                canEdit ? View.VISIBLE : View.GONE);
+                canUseCsv ? View.VISIBLE : View.GONE);
         findViewById(R.id.entity_import_csv_button).setOnClickListener(view ->
                 importLauncher.launch(new String[]{"text/*", "text/csv", "application/csv"}));
         findViewById(R.id.entity_export_csv_button).setOnClickListener(view ->
@@ -725,21 +727,21 @@ public final class EntityListActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.entity_list_menu, menu);
-        menu.findItem(R.id.action_import_csv).setVisible(canEdit);
-        menu.findItem(R.id.action_export_csv).setVisible(canEdit);
+        menu.findItem(R.id.action_import_csv).setVisible(canUseCsv);
+        menu.findItem(R.id.action_export_csv).setVisible(canUseCsv);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_import_csv) {
-            if (canEdit) {
+            if (canUseCsv) {
                 importLauncher.launch(new String[]{"text/*", "text/csv", "application/csv"});
             }
             return true;
         }
         if (item.getItemId() == R.id.action_export_csv) {
-            if (canEdit) {
+            if (canUseCsv) {
                 exportLauncher.launch("donation-requests.csv");
             }
             return true;
@@ -751,7 +753,7 @@ public final class EntityListActivity extends AppCompatActivity
         if (uri == null) {
             return;
         }
-        if (!canEdit) {
+        if (!canUseCsv) {
             return;
         }
         try {
@@ -850,6 +852,7 @@ public final class EntityListActivity extends AppCompatActivity
                 validRows,
                 invalidRows
         ));
+        message.append("\n\n").append(getString(R.string.entity_import_format_hint));
         if (preview.errors != null && !preview.errors.isEmpty()) {
             message.append("\n\n").append(getString(R.string.entity_import_errors_title));
             for (com.google.gson.JsonElement error : preview.errors) {
@@ -942,11 +945,27 @@ public final class EntityListActivity extends AppCompatActivity
                     showError(getString(R.string.entity_empty_response));
                     return;
                 }
-                Toast.makeText(
-                        EntityListActivity.this,
-                        getString(R.string.entity_import_result, result.applied, result.skipped),
-                        Toast.LENGTH_LONG
-                ).show();
+                StringBuilder message = new StringBuilder(getString(
+                        R.string.entity_import_result,
+                        result.applied,
+                        result.skipped
+                ));
+                if (result.errors != null && !result.errors.isEmpty()) {
+                    for (com.google.gson.JsonElement error : result.errors) {
+                        message.append("\n\n").append(formatImportError(error));
+                    }
+                    new AlertDialog.Builder(EntityListActivity.this)
+                            .setTitle(R.string.entity_import_preview_title)
+                            .setMessage(message.toString())
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                } else {
+                    Toast.makeText(
+                            EntityListActivity.this,
+                            message.toString(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
                 reloadFirstPage();
             }
 
@@ -978,7 +997,7 @@ public final class EntityListActivity extends AppCompatActivity
         if (uri == null) {
             return;
         }
-        if (!canEdit) {
+        if (!canUseCsv) {
             return;
         }
         Call<okhttp3.ResponseBody> call = ApiClient.getInstance(getApplicationContext())

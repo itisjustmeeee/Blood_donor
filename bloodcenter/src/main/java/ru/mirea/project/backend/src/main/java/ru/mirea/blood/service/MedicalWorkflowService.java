@@ -195,15 +195,30 @@ public class MedicalWorkflowService {
                     HttpStatus.CONFLICT, "По этому медосмотру уже зарегистрирована донация");
         }
 
-        BloodBatch batch = batches.findById(request.batchId())
+        BloodBatch batch = batches.findByIdForUpdate(request.batchId())
                 .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND, "Партия крови не найдена"));
         if (!batch.isActive()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Партия крови неактивна");
         }
+        Donor donor = donationRequest.getDonor();
+        if (donor.getBloodGroup() == null
+                || batch.getBloodGroup() == null
+                || !donor.getBloodGroup().getId().equals(batch.getBloodGroup().getId())) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "Группа крови партии не совпадает с группой крови донора");
+        }
         if (request.bloodVolume() > 450) {
             throw new ApiException(
                     HttpStatus.BAD_REQUEST, "Объём донации не может превышать 450 мл");
+        }
+        long remainingVolume =
+                batch.getTotalVolume() - donations.sumBloodVolumeByBatchId(batch.getId());
+        if (request.bloodVolume() > remainingVolume) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "В партии недостаточно крови для указанного объёма");
         }
 
         Donation donation = new Donation();

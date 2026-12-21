@@ -129,6 +129,17 @@
         <sourceDirectory>
             ${project.basedir}/src/main/java/ru/mirea/project/backend/src/main/java
         </sourceDirectory>
+        <testSourceDirectory>
+            ${project.basedir}/src/main/java/ru/mirea/project/backend/src/test/java
+        </testSourceDirectory>
+
+        <testResources>
+            <testResource>
+                <directory>
+                    ${project.basedir}/src/main/java/ru/mirea/project/backend/src/test/resources
+                </directory>
+            </testResource>
+        </testResources>
 
         <plugins>
 

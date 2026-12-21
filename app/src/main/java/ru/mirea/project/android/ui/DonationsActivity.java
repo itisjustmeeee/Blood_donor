@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -262,16 +263,7 @@ public final class DonationsActivity extends AppCompatActivity {
             }
         }
 
-        List<BloodBatchDto> activeBatches = new ArrayList<>();
-        List<String> batchLabels = new ArrayList<>();
-        for (BloodBatchDto batch : batches) {
-            if (batch != null && batch.active && batch.id != null) {
-                activeBatches.add(batch);
-                batchLabels.add(batch.batchNumber == null ? batch.id : batch.batchNumber);
-            }
-        }
-
-        if (availableRequests.isEmpty() || activeBatches.isEmpty()) {
+        if (availableRequests.isEmpty()) {
             showError(getString(R.string.donation_record_no_options));
             return;
         }
@@ -282,14 +274,9 @@ public final class DonationsActivity extends AppCompatActivity {
                 matchingExaminations(availableRequests.get(0), usedExaminationIds);
         List<String> examinationLabels = examinationLabels(availableExaminations);
         Spinner examinationSpinner = addSpinner(form, examinationLabels);
-        requestSpinner.setOnItemSelectedListener(new SimpleItemSelectedListener(() -> {
-            DonationRequestDto selected = availableRequests.get(
-                    requestSpinner.getSelectedItemPosition());
-            List<MedicalExaminationDto> matched =
-                    matchingExaminations(selected, usedExaminationIds);
-            examinationSpinner.setAdapter(adapterFor(examinationLabels(matched)));
-        }));
-        Spinner batchSpinner = addSpinner(form, batchLabels);
+        List<BloodBatchDto> selectedBatches =
+                matchingBatches(availableRequests.get(0));
+        Spinner batchSpinner = addSpinner(form, batchLabels(selectedBatches));
         EditText date = addField(form, R.string.donation_record_date,
                 InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_DATE);
         date.setText(availableRequests.get(0).donationDate);
@@ -297,6 +284,24 @@ public final class DonationsActivity extends AppCompatActivity {
         volume.setText(String.valueOf(availableRequests.get(0).bloodVolumeGoal));
         EditText type = addField(form, R.string.donation_record_type, InputType.TYPE_CLASS_TEXT);
         EditText result = addField(form, R.string.donation_record_result, InputType.TYPE_CLASS_TEXT);
+        requestSpinner.setOnItemSelectedListener(new SimpleItemSelectedListener(() -> {
+            int position = requestSpinner.getSelectedItemPosition();
+            if (position < 0 || position >= availableRequests.size()) {
+                selectedBatches.clear();
+                batchSpinner.setAdapter(adapterFor(new ArrayList<>()));
+                examinationSpinner.setAdapter(adapterFor(new ArrayList<>()));
+                return;
+            }
+            DonationRequestDto selected = availableRequests.get(position);
+            List<MedicalExaminationDto> matched =
+                    matchingExaminations(selected, usedExaminationIds);
+            examinationSpinner.setAdapter(adapterFor(examinationLabels(matched)));
+            selectedBatches.clear();
+            selectedBatches.addAll(matchingBatches(selected));
+            batchSpinner.setAdapter(adapterFor(batchLabels(selectedBatches)));
+            date.setText(selected.donationDate);
+            volume.setText(String.valueOf(selected.bloodVolumeGoal));
+        }));
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.donation_record_create)
@@ -315,7 +320,9 @@ public final class DonationsActivity extends AppCompatActivity {
                     Integer bloodVolume = parseInteger(volume.getText().toString().trim());
                     String donationType = type.getText().toString().trim();
                     String donationResult = result.getText().toString().trim();
+                    int batchPosition = batchSpinner.getSelectedItemPosition();
                     if (matched.isEmpty() || examPosition < 0
+                            || batchPosition < 0 || batchPosition >= selectedBatches.size()
                             || !Validators.isValidIsoDate(donationDate)
                             || bloodVolume == null || !Validators.isInRange(bloodVolume, 1, 450)
                             || !Validators.isNonBlank(donationType)
@@ -326,8 +333,7 @@ public final class DonationsActivity extends AppCompatActivity {
                     DonationRecordRequest request = new DonationRecordRequest();
                     request.donationRequestId = selectedRequest.id;
                     request.examinationId = matched.get(examPosition).id;
-                    request.batchId = activeBatches.get(
-                            batchSpinner.getSelectedItemPosition()).id;
+                    request.batchId = selectedBatches.get(batchPosition).id;
                     request.donationDate = donationDate;
                     request.bloodVolume = bloodVolume;
                     request.donationType = donationType;
@@ -400,6 +406,37 @@ public final class DonationsActivity extends AppCompatActivity {
                     + nullToEmpty(examination.admissionStatus));
         }
         return labels;
+    }
+
+    private List<BloodBatchDto> matchingBatches(DonationRequestDto request) {
+        List<BloodBatchDto> result = new ArrayList<>();
+        if (request.donorBloodGroup == null) {
+            return result;
+        }
+        for (BloodBatchDto batch : batches) {
+            String groupCode = batch == null ? null : bloodGroupCode(batch);
+            if (batch != null && batch.active && batch.id != null
+                    && request.donorBloodGroup.equalsIgnoreCase(nullToEmpty(groupCode))) {
+                result.add(batch);
+            }
+        }
+        return result;
+    }
+
+    private List<String> batchLabels(List<BloodBatchDto> rows) {
+        List<String> labels = new ArrayList<>();
+        for (BloodBatchDto batch : rows) {
+            labels.add(nullToEmpty(batch.batchNumber) + " · "
+                    + batch.totalVolume + " мл");
+        }
+        return labels;
+    }
+
+    private String bloodGroupCode(BloodBatchDto batch) {
+        JsonObject group = batch.bloodGroup;
+        return group != null && group.has("code") && !group.get("code").isJsonNull()
+                ? group.get("code").getAsString()
+                : null;
     }
 
     private void renderRecords() {

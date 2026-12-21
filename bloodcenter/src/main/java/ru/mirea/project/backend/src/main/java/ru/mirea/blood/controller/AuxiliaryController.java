@@ -11,7 +11,11 @@ import java.util.Map;
 import java.util.UUID;
 
 import ru.mirea.blood.dto.DonorDto;
+import ru.mirea.blood.dto.BloodBatchCreateRequest;
+import ru.mirea.blood.error.ApiException;
 import ru.mirea.blood.security.CurrentUser;
+import ru.mirea.blood.service.BloodBatchService;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @CrossOrigin(origins = "*")
@@ -23,6 +27,7 @@ public class AuxiliaryController {
     private final DonationRepository donations;
     private final BloodGroupRepository groups;
     private final DonationRequestRepository requests;
+    private final BloodBatchService batchService;
 
     public AuxiliaryController(
             DonorRepository donors,
@@ -30,7 +35,8 @@ public class AuxiliaryController {
             MedicalExaminationRepository exams,
             DonationRepository donations,
             BloodGroupRepository groups,
-            DonationRequestRepository requests
+            DonationRequestRepository requests,
+            BloodBatchService batchService
     ) {
         this.donors = donors;
         this.batches = batches;
@@ -38,6 +44,7 @@ public class AuxiliaryController {
         this.donations = donations;
         this.groups = groups;
         this.requests = requests;
+        this.batchService = batchService;
     }
 
     // Просмотр доноров: EDITOR и ADMIN
@@ -138,6 +145,23 @@ public class AuxiliaryController {
             donor.setWeight(((Number) body.get("weight")).intValue());
         }
 
+        if (body.containsKey("bloodGroupId")) {
+            Object value = body.get("bloodGroupId");
+            if (value == null) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "Выберите группу крови");
+            }
+            UUID bloodGroupId;
+            try {
+                bloodGroupId = UUID.fromString(String.valueOf(value));
+            } catch (IllegalArgumentException exception) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "Некорректная группа крови");
+            }
+            donor.setBloodGroup(groups.findById(bloodGroupId)
+                    .filter(BloodGroup::isEnabled)
+                    .orElseThrow(() -> new ApiException(
+                            HttpStatus.BAD_REQUEST, "Выбранная группа крови недоступна")));
+        }
+
         if (body.containsKey("active")) {
             donor.setActive(
                     Boolean.parseBoolean(String.valueOf(body.get("active")))
@@ -174,39 +198,9 @@ public class AuxiliaryController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/api/blood-batches")
-    public BloodBatch batchCreate(@RequestBody Map<String, Object> body) {
-
-        BloodBatch batch = new BloodBatch();
-
-        batch.setBatchNumber((String) body.get("batchNumber"));
-
-        UUID bloodGroupId = UUID.fromString(
-                String.valueOf(body.get("bloodGroupId"))
-        );
-
-        batch.setBloodGroup(
-                groups.findById(bloodGroupId).orElseThrow()
-        );
-
-        batch.setPreparationDate(
-                java.time.LocalDate.parse(
-                        (String) body.get("preparationDate")
-                )
-        );
-
-        batch.setExpirationDate(
-                java.time.LocalDate.parse(
-                        (String) body.get("expirationDate")
-                )
-        );
-
-        batch.setTotalVolume(
-                ((Number) body.get("totalVolume")).intValue()
-        );
-
-        batch.setStatus((String) body.get("status"));
-
-        return batches.save(batch);
+    public BloodBatch batchCreate(@jakarta.validation.Valid
+                                  @RequestBody BloodBatchCreateRequest request) {
+        return batchService.create(request);
     }
 
     // Изменение партии крови: только ADMIN

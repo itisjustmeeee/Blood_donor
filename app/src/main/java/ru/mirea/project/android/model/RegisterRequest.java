@@ -4,7 +4,9 @@ public class RegisterRequest {
     public String username;
     public String password;
     public String fullName;
-    public int age;
+    public Integer age;
     public String gender;
-    public int weight;
+    public Integer weight;
+    public String role;
+    public String bloodGroupId;
 }
