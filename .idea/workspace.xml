@@ -1,27 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="AutoImportSettings">
-    <option name="autoReloadType" value="SELECTIVE" />
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
   </component>
-  <component name="BackgroundAgentGlobalSettings">
-    <option name="selectedModelId" value="auto" />
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="001732b0-3d5e-41f1-b03c-1ddab191f205" name="Changes" comment="">
+    <list default="true" id="749ce365-8081-4ad9-8114-bfcbc2be8392" name="Changes" comment="Changes">
+      <change afterPath="$PROJECT_DIR$/app/src/androidTest/java/ru/mirea/blood_donor/android_client/ExampleInstrumentedTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/blood_donor/android_client/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/values-night/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/ru/mirea/blood_donor/android_client/ExampleUnitTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Blood_donor.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/information_schema.FNRwLQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/pg_catalog.0S1ZNQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/public.abK9xQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/Donation.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/Donation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/MedicalExamination.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/MedicalExamination.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
-      <entry key="_C:/Users/kseni/Downloads/University/Progr_corp_systems_5_sem/Blood_donor" value="3Mem99YVIaqf9VSg73YgZFaO9A1" />
+      <entry key="_C:/Users/rovian/Blood_donor" value="3NkCCtTUXObSIhD9AdNlTrLB6Hl" />
     </persistenceIdMap>
   </component>
-  <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="118" />
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="fe149ec4-fd0c-4341-aac1-d8ec3259eb69" value="" />
+    </colors>
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\rovian\.android\avd\Medium_Phone.avd]" />
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="android-client" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -32,79 +108,82 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.577508171799629" />
-      <entry key="MS500" value="2.8459081895089122" />
-      <entry key="S2" value="6.026187400790456" />
-      <entry key="S5" value="9.88051878129818" />
-      <entry key="S10" value="12.881087667255533" />
-      <entry key="S30" value="16.494303091742815" />
-      <entry key="S60" value="20.056850359754886" />
-      <entry key="M2" value="30.364641842804556" />
-      <entry key="M5" value="62.34132749939593" />
-      <entry key="M10" value="89.52576277543801" />
-      <entry key="M15" value="102.34749227466551" />
-      <entry key="M30" value="118.030882766608" />
-      <entry key="H1" value="139.68229405120647" />
-      <entry key="H2" value="346.4226626079553" />
-      <entry key="H4" value="1228.9641599007869" />
-      <entry key="D1" value="6159.364425372505" />
-      <entry key="W1" value="15416.199696834121" />
+      <entry key="MS100" value="1.0000000638826765" />
+      <entry key="MS500" value="1.0363979245771393" />
+      <entry key="S2" value="1.4367864479583472" />
+      <entry key="S5" value="1.7179722553117176" />
+      <entry key="S10" value="1.8473324349461182" />
+      <entry key="S30" value="1.9462762577097128" />
+      <entry key="S60" value="1.9727673194087645" />
+      <entry key="M2" value="1.986289673173538" />
+      <entry key="M5" value="1.9944931460784443" />
+      <entry key="M10" value="1.997242771885785" />
+      <entry key="M15" value="1.9981610021862994" />
+      <entry key="M30" value="1.9990800779648743" />
+      <entry key="H1" value="1.9995399331516848" />
+      <entry key="H2" value="1.999769940112066" />
+      <entry key="H4" value="1.999884963439328" />
+      <entry key="D1" value="1.9999808263208365" />
+      <entry key="W1" value="1.9999972608804684" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.487648763170437E-156" />
-      <entry key="S2" value="1.2558774581738461E-39" />
-      <entry key="S5" value="2.7515594851430627E-16" />
-      <entry key="S10" value="1.6587825309976786E-8" />
-      <entry key="S30" value="0.002550330615083797" />
-      <entry key="S60" value="0.05050079816283894" />
-      <entry key="M2" value="0.22472382642443342" />
-      <entry key="M5" value="0.5503762038818044" />
-      <entry key="M10" value="0.7418737700539604" />
-      <entry key="M15" value="0.8195556080390392" />
-      <entry key="M30" value="0.9122304722512997" />
-      <entry key="H1" value="1.0456931373011762" />
-      <entry key="H2" value="1.4120031625848115" />
-      <entry key="H4" value="2.0681381940529864" />
-      <entry key="D1" value="3.8129111010789756" />
-      <entry key="W1" value="7.2643824849205085" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4953625466316585" />
-      <entry key="MS500" value="2.804431973799425" />
-      <entry key="S2" value="5.994966021429777" />
-      <entry key="S5" value="9.859372323793288" />
-      <entry key="S10" value="12.867297696469743" />
-      <entry key="S30" value="16.49060111998505" />
-      <entry key="S60" value="20.09957107858883" />
-      <entry key="M2" value="30.576526716019906" />
-      <entry key="M5" value="62.878597719009264" />
-      <entry key="M10" value="90.2583700782154" />
-      <entry key="M15" value="103.1600853840687" />
-      <entry key="M30" value="118.93911745682011" />
-      <entry key="H1" value="140.72530579932484" />
-      <entry key="H2" value="347.8321059961867" />
-      <entry key="H4" value="1231.0298541952125" />
-      <entry key="D1" value="6163.176350359446" />
-      <entry key="W1" value="15423.46382770156" />
+      <entry key="MS100" value="0.8122523963563199" />
+      <entry key="MS500" value="0.9616921460223424" />
+      <entry key="S2" value="1.2116364097228396" />
+      <entry key="S5" value="1.5435278160445802" />
+      <entry key="S10" value="1.737975462355983" />
+      <entry key="S30" value="1.9038327515842215" />
+      <entry key="S60" value="1.950719024996985" />
+      <entry key="M2" value="1.975052619249338" />
+      <entry key="M5" value="1.989946404226804" />
+      <entry key="M10" value="1.9949606781766507" />
+      <entry key="M15" value="1.9966376628124436" />
+      <entry key="M30" value="1.9983174351982467" />
+      <entry key="H1" value="1.9991583682552032" />
+      <entry key="H2" value="1.9995790967551041" />
+      <entry key="H4" value="1.9997895265298615" />
+      <entry key="D1" value="1.999964918053521" />
+      <entry key="W1" value="1.9999949882190338" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 6,
+  &quot;associatedIndex&quot;: 8,
   &quot;fromUser&quot;: false
 }</component>
-  <component name="ProjectId" id="3Jbpqw98dlk90zi7Y4GBoRIteko" />
+  <component name="ProjectId" id="3NhkSzF9BUEPOzskRhIASLc3KJp" />
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="modeId" value="Ask" />
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
+        <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="auto" />
+            <option name="modelValue" value="ensemble" />
           </model>
         </option>
-        <option name="targetType" value="LOCAL" />
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
       </template>
     </option>
     <option name="version" value="1" />
@@ -113,57 +192,185 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "KEY_CHAT_IN_TOOLWINDOW": "false",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "feature/javafx__interface",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/rovian/Blood_donor",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "com.intellij.mcpserver.settings"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;,
+      &quot;mysql_aurora&quot;
     ]
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\rovian\Blood_donor" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="BloodDonorAndroid.app" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="DEBUGGER_TYPE" value="Auto" />
+      <Auto>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Auto>
+      <Hybrid>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Hybrid>
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Java>
+      <Native>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Native>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Trace" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="BloodDonorAndroid" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="BloodDonorAndroid" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
       </set>
     </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="001732b0-3d5e-41f1-b03c-1ddab191f205" name="Changes" comment="" />
-      <created>1789939820301</created>
+      <changelist id="749ce365-8081-4ad9-8114-bfcbc2be8392" name="Changes" comment="Changes" />
+      <created>1797780286027</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1789939820301</updated>
+      <updated>1797780286027</updated>
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="javascript:npm:react" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:vite" />
+    <option featureType="com.intellij.configurationType" implementationName="AndroidRunConfigurationType" />
+    <option featureType="dependencySupport" implementationName="executable:kubectl" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/error/GlobalExceptionHandler.java</url>
+          <line>52</line>
+          <properties class="ru.mirea.blood.error.GlobalExceptionHandler" method="other">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="play_dynamic_filters_status">
+    <option name="appIdToCheckInfo">
+      <map>
+        <entry key="ru.mirea.blood_donor.android_client">
+          <value>
+            <CheckInfo lastCheckTimestamp="1797793170050" />
+          </value>
+        </entry>
+        <entry key="ru.mirea.blood_donor.android_client.test">
+          <value>
+            <CheckInfo lastCheckTimestamp="1797793170049" />
+          </value>
+        </entry>
+        <entry key="ru.mirea.project.android">
+          <value>
+            <CheckInfo lastCheckTimestamp="1797793405520" />
+          </value>
+        </entry>
+        <entry key="ru.mirea.project.android.debug">
+          <value>
+            <CheckInfo lastCheckTimestamp="1797793405525" />
+          </value>
+        </entry>
+        <entry key="ru.mirea.project.android.debug.test">
+          <value>
+            <CheckInfo lastCheckTimestamp="1797793405522" />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>

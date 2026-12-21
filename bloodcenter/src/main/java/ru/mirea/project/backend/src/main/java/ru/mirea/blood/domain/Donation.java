@@ -12,6 +12,9 @@ public class Donation {
 	@OneToOne(optional = false)
 	@JoinColumn(name = "examination_uuid", referencedColumnName = "api_id", unique = true)
 	private MedicalExamination examination;
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "donation_request_uuid", unique = true)
+	private DonationRequest donationRequest;
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "batch_uuid", referencedColumnName = "api_id")
 	private BloodBatch batch;
@@ -41,6 +44,12 @@ public class Donation {
 	}
 	public void setExamination(MedicalExamination v) {
 		examination = v;
+	}
+	public DonationRequest getDonationRequest() {
+		return donationRequest;
+	}
+	public void setDonationRequest(DonationRequest donationRequest) {
+		this.donationRequest = donationRequest;
 	}
 	public BloodBatch getBatch() {
 		return batch;

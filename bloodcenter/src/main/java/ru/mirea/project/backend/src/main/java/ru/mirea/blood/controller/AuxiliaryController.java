@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import ru.mirea.blood.dto.DonorDto;
+import ru.mirea.blood.security.CurrentUser;
 
 @RestController
 @CrossOrigin(origins = "*")
@@ -67,6 +68,26 @@ public class AuxiliaryController {
             .toList();
     }
 
+    @PreAuthorize("hasRole('DONOR')")
+    @GetMapping("/api/donors/me")
+    public DonorDto currentDonor() {
+        var details = CurrentUser.details();
+        Donor donor = donors.findByUser_Id(details.getId()).orElseThrow();
+        return new DonorDto(
+            donor.getId(),
+            donor.getFullName(),
+            donor.getAge(),
+            donor.getEmail(),
+            donor.getGender(),
+            donor.getWeight(),
+            donor.getBloodGroup() == null ? null : donor.getBloodGroup().getCode(),
+            donor.getBloodGroup() == null ? null : donor.getBloodGroup().getName(),
+            donor.isActive(),
+            donor.getCreatedAt(),
+            donor.getUpdatedAt(),
+            donor.getVersion()
+        );
+    }
 
     // Создание донора: только ADMIN
 
@@ -219,53 +240,6 @@ public class AuxiliaryController {
         batches.save(batch);
     }
 
-    // Просмотр медицинских осмотров: EDITOR и ADMIN
-
-    @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
-    @GetMapping("/api/examinations")
-    public List<MedicalExamination> examList() {
-        return exams.findAll();
-    }
-
-    // Создание осмотра: только ADMIN
-
-    @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/api/examinations")
-    public MedicalExamination examCreate(
-            @RequestBody Map<String, Object> body
-    ) {
-
-        MedicalExamination exam = new MedicalExamination();
-
-        UUID requestId = UUID.fromString(
-                String.valueOf(body.get("requestId"))
-        );
-
-        exam.setRequest(
-                requests.findById(requestId).orElseThrow()
-        );
-
-        exam.setExaminationDate(
-                java.time.LocalDate.parse(
-                        (String) body.get("examinationDate")
-                )
-        );
-
-        if (body.get("hemoglobin") != null) {
-            exam.setHemoglobin(
-                    new java.math.BigDecimal(
-                            String.valueOf(body.get("hemoglobin"))
-                    )
-            );
-        }
-
-        exam.setBloodPressure((String) body.get("bloodPressure"));
-        exam.setConclusion((String) body.get("conclusion"));
-        exam.setAdmissionStatus((String) body.get("admissionStatus"));
-
-        return exams.save(exam);
-    }
-
     // Изменение осмотра: только ADMIN
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -292,55 +266,6 @@ public class AuxiliaryController {
     public void examDelete(@PathVariable UUID id) {
         exams.deleteById(id);
     }
-
-    // Просмотр донаций: EDITOR и ADMIN
-
-    @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
-    @GetMapping("/api/donations")
-    public List<Donation> donationList() {
-        return donations.findAll();
-    }
-
-    // Создание донации: только ADMIN
-
-    @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/api/donations")
-    public Donation donationCreate(@RequestBody Map<String, Object> body) {
-
-        Donation donation = new Donation();
-
-        UUID examinationId = UUID.fromString(
-                String.valueOf(body.get("examinationId"))
-        );
-
-        UUID batchId = UUID.fromString(
-                String.valueOf(body.get("batchId"))
-        );
-
-        donation.setExamination(
-                exams.findById(examinationId).orElseThrow()
-        );
-
-        donation.setBatch(
-                batches.findById(batchId).orElseThrow()
-        );
-
-        donation.setDonationDate(
-                java.time.LocalDate.parse(
-                        (String) body.get("donationDate")
-                )
-        );
-
-        donation.setBloodVolume(
-                ((Number) body.get("bloodVolume")).intValue()
-        );
-
-        donation.setDonationType((String) body.get("donationType"));
-        donation.setResult((String) body.get("result"));
-
-        return donations.save(donation);
-    }
-
 
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/api/donations/{id}")

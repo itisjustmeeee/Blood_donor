@@ -1,0 +1,307 @@
+<resources>
+    <string name="app_name">Донор крови</string>
+    <string name="login_title">Вход</string>
+    <string name="login_hint">Логин или электронная почта</string>
+    <string name="password_hint">Пароль</string>
+    <string name="login_button">Войти</string>
+    <string name="login_validation_required">Введите логин и пароль.</string>
+    <string name="register_open_button">Зарегистрироваться</string>
+    <string name="register_title">Регистрация донора</string>
+    <string name="register_full_name_hint">ФИО</string>
+    <string name="register_email_hint">Электронная почта</string>
+    <string name="register_password_hint">Пароль</string>
+    <string name="register_confirm_password_hint">Повторите пароль</string>
+    <string name="register_age_hint">Возраст (18–120 лет)</string>
+    <string name="register_gender_hint">Пол</string>
+    <string name="register_gender_male">male</string>
+    <string name="register_gender_female">female</string>
+    <string name="register_gender_required">Выберите пол.</string>
+    <string name="register_weight_hint">Вес (50–300 кг)</string>
+    <string name="register_submit_button">Создать аккаунт</string>
+    <string name="register_success">Аккаунт создан. Теперь войдите с указанными email и паролем.</string>
+    <string name="register_full_name_invalid">Введите ФИО длиной не более 150 символов.</string>
+    <string name="register_email_invalid">Введите корректный email длиной не более 100 символов.</string>
+    <string name="register_password_invalid">Пароль должен содержать 10–200 символов, заглавную и строчную буквы и цифру.</string>
+    <string name="register_password_mismatch">Пароли не совпадают.</string>
+    <string name="register_age_invalid">Возраст должен быть от 18 до 120 лет.</string>
+    <string name="register_weight_invalid">Вес должен быть от 50 до 300 кг.</string>
+    <string name="change_password_title">Смена пароля</string>
+    <string name="old_password_hint">Текущий пароль</string>
+    <string name="new_password_hint">Новый пароль</string>
+    <string name="change_password_button">Сменить пароль</string>
+    <string name="password_rules_hint">Пароль: от 10 до 200 символов, заглавная и строчная буквы, цифра и специальный символ.</string>
+    <string name="password_validation_required">Введите текущий и новый пароль.</string>
+    <string name="password_validation_rules">Пароль должен содержать 10–200 символов, заглавную и строчную буквы, цифру и специальный символ.</string>
+    <string name="password_validation_same">Новый пароль должен отличаться от текущего.</string>
+    <string name="error_generic">Не удалось выполнить операцию. Попробуйте ещё раз.</string>
+    <string name="main_title">Сервис донации крови</string>
+    <string name="current_user_label">Текущий пользователь</string>
+    <string name="user_loading">Загрузка пользователя…</string>
+    <string name="user_load_failed">Не удалось загрузить данные пользователя.</string>
+    <string name="role_loading">Загрузка роли…</string>
+    <string name="role_unknown">Роль не указана</string>
+    <string name="role_admin">Администратор (врач)</string>
+    <string name="role_admin_doctor">Администратор (врач)</string>
+    <string name="role_editor">Редактор</string>
+    <string name="role_donor">Донор</string>
+    <string name="menu_title">Разделы</string>
+    <string name="menu_analytics">Аналитика</string>
+    <string name="menu_donation_requests">Заявки на донацию</string>
+    <string name="menu_examination_requests">Заявки на медосмотр</string>
+    <string name="menu_medical_examinations">Медицинские осмотры</string>
+    <string name="menu_donations">Записи на донацию</string>
+    <string name="menu_reference">Справочник групп крови и тегов</string>
+    <string name="menu_users">Пользователи</string>
+    <string name="menu_audit">Журнал аудита</string>
+    <string name="menu_change_password">Смена пароля</string>
+    <string name="menu_logout">Выход</string>
+    <string name="admin_access_denied">Раздел доступен только администратору.</string>
+    <string name="user_create">Создать пользователя</string>
+    <string name="user_edit">Изменить пользователя</string>
+    <string name="user_save">Сохранить</string>
+    <string name="user_full_name">ФИО</string>
+    <string name="user_email">Email (логин)</string>
+    <string name="user_active">Активен</string>
+    <string name="user_reset_password">Сбросить пароль</string>
+    <string name="user_temporary_password_required">При следующем входе потребуется сменить временный пароль.</string>
+    <string name="user_reset_confirm">Сбросить пароль пользователя «%1$s»?</string>
+    <string name="user_created_title">Пользователь создан</string>
+    <string name="user_password_reset_title">Временный пароль</string>
+    <string name="user_temporary_password_value">Временный пароль: %1$s\n\nПередайте его пользователю безопасным способом. При первом входе потребуется смена пароля.</string>
+    <string name="user_reset_password_failed">Сервер не вернул временный пароль.</string>
+    <string name="user_full_name_invalid">Введите ФИО (не более 150 символов).</string>
+    <string name="user_email_invalid">Введите корректный email (не более 100 символов).</string>
+    <string name="user_roles_missing">У пользователя отсутствует роль; изменение невозможно.</string>
+    <string name="user_unknown_name">Имя не указано</string>
+    <string name="users_empty">Пользователи не найдены.</string>
+    <string name="audit_search_hint">Поиск по событиям журнала</string>
+    <string name="audit_search_scope">Поиск выполняется по загруженным событиям. Прокрутите список или загрузите следующую страницу.</string>
+    <string name="audit_empty">Журнал аудита пуст.</string>
+    <string name="audit_no_search_results">Совпадений среди загруженных событий нет.</string>
+    <string name="audit_load_more">Загрузить следующую страницу</string>
+    <string name="audit_time_value">Время: %1$s</string>
+    <string name="audit_user_value">Пользователь ID: %1$s</string>
+    <string name="audit_action_value">Действие: %1$s</string>
+    <string name="audit_entity_value">Объект: %1$s · %2$s</string>
+    <string name="logout_storage_error">Не удалось очистить зашифрованное хранилище токена.</string>
+    <string name="analytics_title">Аналитика заявок</string>
+    <string name="analytics_total_title">Общее количество заявок</string>
+    <string name="analytics_active_archived_title">Активные и архивные</string>
+    <string name="analytics_urgency_title">Количество по срочности</string>
+    <string name="analytics_average_volume_title">Средний объём крови к сбору</string>
+    <string name="analytics_blood_groups_title">Заявки по группе крови</string>
+    <string name="analytics_tags_title">Заявки по тегам</string>
+    <string name="analytics_status_title">Заявки по статусу</string>
+    <string name="analytics_priority_title">Заявки по вычисляемому приоритету</string>
+    <string name="analytics_value_loading">Загрузка…</string>
+    <string name="analytics_active_archived_value">Активные: %1$s · архивные: %2$s</string>
+    <string name="analytics_urgent_count_value">Срочные заявки: %1$s</string>
+    <string name="analytics_average_volume_value">%1$s мл</string>
+    <string name="analytics_no_data">Нет данных</string>
+    <string name="analytics_unknown_value">Не указано</string>
+    <string name="analytics_empty_response">Сервер вернул пустой ответ аналитики.</string>
+    <string name="entity_search_hint">Поиск по заявкам</string>
+    <string name="entity_min_volume_hint">От, мл</string>
+    <string name="entity_max_volume_hint">До, мл</string>
+    <string name="entity_create">Создать заявку</string>
+    <string name="entity_bulk_actions">Операции</string>
+    <string name="entity_clear_selection">Снять выбор</string>
+    <string name="entity_selected_count">Выбрано: %1$d</string>
+    <string name="entity_empty">Заявки не найдены.</string>
+    <string name="entity_empty_response">Сервер вернул пустой ответ.</string>
+    <string name="entity_volume_invalid">Введите корректный диапазон объёма.</string>
+    <string name="entity_volume_range_invalid">Минимальный объём больше максимального.</string>
+    <string name="entity_tag_required">Введите тег.</string>
+    <string name="entity_tag_hint">Тег</string>
+    <string name="entity_import_csv">Импорт CSV</string>
+    <string name="entity_export_csv">Экспорт CSV</string>
+    <string name="medical_exam_title">Медицинские осмотры</string>
+    <string name="exam_request_title">Заявки на медосмотр</string>
+    <string name="medical_exam_create">Внести результат медосмотра</string>
+    <string name="medical_exam_empty">Записей на медосмотр нет.</string>
+    <string name="medical_exam_request">Заявка на донацию</string>
+    <string name="medical_exam_date">Дата осмотра (ГГГГ-ММ-ДД)</string>
+    <string name="medical_exam_hemoglobin">Гемоглобин (г/л, необязательно)</string>
+    <string name="medical_exam_pressure">Артериальное давление</string>
+    <string name="medical_exam_conclusion">Заключение</string>
+    <string name="medical_exam_admission_status">Статус допуска (например, pending/accepted/rejected)</string>
+    <string name="medical_exam_required_fields">Выберите заявку, укажите корректную дату и статус допуска.</string>
+    <string name="medical_exam_no_requests">Нет доступных заявок для записи на медосмотр.</string>
+    <string name="donation_records_title">Записи на донацию</string>
+    <string name="donation_record_create">Внести фактическую донацию</string>
+    <string name="donation_records_empty">Записей на донацию нет.</string>
+    <string name="donation_record_exam">Медосмотр</string>
+    <string name="donation_record_batch">Партия крови</string>
+    <string name="donation_record_date">Дата донации (ГГГГ-ММ-ДД)</string>
+    <string name="donation_record_volume">Объём крови, мл</string>
+    <string name="donation_record_type">Тип донации</string>
+    <string name="donation_record_result">Результат</string>
+    <string name="donation_record_required_fields">Выберите медосмотр и партию, заполните дату, объём, тип и результат.</string>
+    <string name="donation_record_no_options">Нет доступных медосмотров или активных партий крови.</string>
+    <string name="workflow_access_denied">Раздел доступен только администратору и редактору.</string>
+    <string name="donation_request_approve">Одобрить заявку</string>
+    <string name="donation_request_reject">Отклонить заявку</string>
+    <string name="donation_request_approved">Заявка на донацию одобрена.</string>
+    <string name="donation_request_rejected">Заявка на донацию отклонена.</string>
+    <string name="exam_request_create">Записаться на медосмотр</string>
+    <string name="exam_request_date">Желаемая дата (ГГГГ-ММ-ДД)</string>
+    <string name="exam_request_note">Комментарий (необязательно)</string>
+    <string name="exam_request_empty">Заявок на медосмотр нет.</string>
+    <string name="exam_request_required">Укажите корректную дату.</string>
+    <string name="exam_request_approved">Заявка на медосмотр одобрена.</string>
+    <string name="exam_request_rejected">Заявка на медосмотр отклонена.</string>
+    <string name="exam_record_date">Дата медосмотра (ГГГГ-ММ-ДД)</string>
+    <string name="exam_record_hemoglobin">Гемоглобин (г/л)</string>
+    <string name="exam_record_pressure">Артериальное давление</string>
+    <string name="exam_record_conclusion">Заключение</string>
+    <string name="exam_record_status">Результат допуска (accepted/rejected)</string>
+    <string name="exam_record_created">Результат медосмотра сохранён.</string>
+    <string name="donation_record_created">Фактическая донация сохранена.</string>
+    <string name="entity_all_tags">Все теги</string>
+    <string name="entity_title_unknown">Заявка на донацию</string>
+    <string name="entity_value_unknown">Не указано</string>
+    <string name="entity_status_value">Статус: %1$s</string>
+    <string name="entity_blood_group_value">Группа крови: %1$s</string>
+    <string name="entity_volume_value">Объём: %1$s мл</string>
+    <string name="entity_urgent_value">Срочная: %1$s</string>
+    <string name="entity_tags_value">Теги: %1$s</string>
+    <string name="entity_priority_value">Приоритет: %1$s</string>
+    <string name="entity_yes">да</string>
+    <string name="entity_no">нет</string>
+    <string name="entity_select_item">Выбрать заявку</string>
+    <string name="entity_bulk_archive">Архивировать выбранные</string>
+    <string name="entity_bulk_restore">Восстановить выбранные</string>
+    <string name="entity_bulk_change_status">Изменить статус</string>
+    <string name="entity_bulk_add_tag">Добавить тег</string>
+    <string name="entity_bulk_remove_tag">Удалить тег</string>
+    <string name="entity_bulk_result">Успешно: %1$d, Ошибок: %2$d</string>
+    <string name="entity_bulk_result_title">Результат массовой операции</string>
+    <string name="entity_bulk_error_list_title">Ошибки по заявкам:</string>
+    <string name="entity_bulk_unreported_errors">Часть заявок не обработана; сервер не вернул подробности ошибок.</string>
+    <string name="entity_bulk_nothing_selected">Сначала выберите заявки.</string>
+    <string name="entity_bulk_limit">За одну массовую операцию можно выбрать не более 500 заявок.</string>
+    <string name="entity_status_created">Создана</string>
+    <string name="entity_status_confirmed">Подтверждена</string>
+    <string name="entity_status_completed">Завершена</string>
+    <string name="entity_status_cancelled">Отменена</string>
+    <string name="entity_import_read_error">Не удалось прочитать выбранный CSV-файл.</string>
+    <string name="entity_import_cleanup_error">Не удалось удалить временный файл импорта.</string>
+    <string name="entity_import_preview_title">Проверка CSV</string>
+    <string name="entity_import_preview_message">Корректных: %1$d, Ошибочных: %2$d</string>
+    <string name="entity_import_errors_title">Ошибки проверки:</string>
+    <string name="entity_import_errors_unavailable">Подробности ошибок не предоставлены backend.</string>
+    <string name="entity_import_error_unknown">Неизвестная ошибка проверки строки.</string>
+    <string name="entity_import_error_at_row">Строка %1$s: %2$s</string>
+    <string name="entity_import_file_unavailable">Временный файл импорта больше недоступен. Выберите его повторно.</string>
+    <string name="entity_import_too_large">CSV-файл превышает допустимый размер 10 МБ.</string>
+    <string name="entity_import_confirm">Подтвердить импорт</string>
+    <string name="entity_import_result">Импортировано: %1$d; пропущено: %2$d</string>
+    <string name="entity_export_success">CSV-файл сохранён.</string>
+    <string name="entity_export_error">Не удалось сохранить CSV-файл.</string>
+    <string name="entity_detail_create_placeholder">Создание заявки будет реализовано в следующем этапе.</string>
+    <string name="entity_detail_placeholder">Карточка заявки %1$s будет реализована в следующем этапе.</string>
+    <string name="entity_edit">Редактирование заявки</string>
+    <string name="entity_edit_denied">Создание и изменение доступны редактору и администратору.</string>
+    <string name="entity_archive">Архивировать</string>
+    <string name="entity_restore">Восстановить</string>
+    <string name="entity_permanent_delete">Удалить окончательно</string>
+    <string name="entity_archive_confirm">Переместить заявку в архив?</string>
+    <string name="entity_permanent_delete_confirm">Окончательно удалить архивную заявку? Это действие нельзя отменить.</string>
+    <string name="entity_detail_missing_id">Не указан идентификатор заявки.</string>
+    <string name="detail_external_code_value">Код заявки: %1$s</string>
+    <string name="detail_donor_value">Донор: %1$s (ID: %2$s)</string>
+    <string name="detail_date_value">Дата донации: %1$s</string>
+    <string name="detail_priority_score_value">Оценка приоритета: %1$s</string>
+    <string name="detail_description_value">Описание: %1$s</string>
+    <string name="detail_archived">Заявка находится в архиве.</string>
+    <string name="detail_not_archived">Заявка активна.</string>
+    <string name="notes_title">Заметки</string>
+    <string name="notes_empty">Заметок пока нет.</string>
+    <string name="note_create">Добавить заметку</string>
+    <string name="note_edit">Изменить заметку</string>
+    <string name="note_delete">Удалить заметку</string>
+    <string name="note_delete_confirm">Удалить заметку?</string>
+    <string name="note_edit_denied">Изменять и удалять заметку может её автор, редактор или администратор.</string>
+    <string name="note_text_hint">Текст заметки</string>
+    <string name="note_text_required">Введите текст заметки.</string>
+    <string name="note_pinned">Закрепить заметку</string>
+    <string name="note_author_unknown">Автор не указан</string>
+    <string name="form_external_code">Код заявки</string>
+    <string name="form_donor_label">Донор</string>
+    <string name="form_status_label">Статус заявки</string>
+    <string name="form_date_hint">Дата донации (ГГГГ-ММ-ДД)</string>
+    <string name="form_volume_hint">Объём крови, мл (1–450)</string>
+    <string name="form_priority_hint">Оценка приоритета (0–100)</string>
+    <string name="form_urgent">Срочная заявка</string>
+    <string name="form_tags_hint">Теги через запятую</string>
+    <string name="form_tags_available">Доступные теги: %1$s</string>
+    <string name="form_description_hint">Описание</string>
+    <string name="form_save">Сохранить</string>
+    <string name="form_no_donors">Нет активных доноров для создания заявки.</string>
+    <string name="form_exam_required">Для заявки на донацию сначала нужен медосмотр с допуском к донации.</string>
+    <string name="form_unknown_donor">Донор без имени</string>
+    <string name="form_required_invalid">Заполните обязательные поля корректно.</string>
+    <string name="form_code_too_long">Код заявки должен содержать не более 50 символов.</string>
+    <string name="form_volume_invalid">Объём должен быть от 1 до 450 мл.</string>
+    <string name="form_priority_invalid">Оценка приоритета должна быть от 0 до 100.</string>
+    <string name="form_description_too_long">Описание должно содержать не более 500 символов.</string>
+    <string name="form_too_many_tags">Укажите не более 20 тегов.</string>
+    <string name="form_tag_too_long">Длина каждого тега не должна превышать 50 символов.</string>
+    <string name="dictionary_create">Создать запись</string>
+    <string name="dictionary_create_blood_group">Новая группа крови</string>
+    <string name="dictionary_edit_blood_group">Изменить группу крови</string>
+    <string name="dictionary_create_tag">Новый тег</string>
+    <string name="dictionary_edit_tag">Изменить тег</string>
+    <string name="dictionary_code">Код группы крови</string>
+    <string name="dictionary_name">Название</string>
+    <string name="dictionary_enabled">Включена</string>
+    <string name="dictionary_enabled_state">включена</string>
+    <string name="dictionary_disabled_state">отключена</string>
+    <string name="dictionary_group_description">%1$s · %2$s</string>
+    <string name="dictionary_tag_description">Тег заявки</string>
+    <string name="dictionary_edit">Изменить</string>
+    <string name="dictionary_delete">Удалить</string>
+    <string name="dictionary_save">Сохранить</string>
+    <string name="dictionary_empty">В этом справочнике пока нет записей.</string>
+    <string name="dictionary_delete_confirm">Удалить тег «%1$s»? Если тег используется в заявках, сервер отклонит удаление.</string>
+    <string name="dictionary_entry_missing">Запись справочника не найдена. Обновите список.</string>
+    <string name="dictionary_type_invalid">Неизвестный тип записи справочника.</string>
+    <string name="dictionary_name_required">Введите название.</string>
+    <string name="dictionary_code_required">Введите код группы крови.</string>
+    <string name="dictionary_tag_too_long">Название тега должно содержать не более 50 символов.</string>
+    <string-array name="dictionary_types">
+        <item>Группы крови</item>
+        <item>Теги</item>
+    </string-array>
+    <string-array name="user_role_labels">
+        <item>@string/role_donor</item>
+        <item>@string/role_editor</item>
+        <item>@string/role_admin_doctor</item>
+    </string-array>
+    <string name="main_welcome">Вы вошли в систему донации крови.</string>
+    <string name="main_welcome_user">Здравствуйте, %1$s!</string>
+    <string-array name="entity_status_filter_labels">
+        <item>Любой статус</item>
+        <item>@string/entity_status_created</item>
+        <item>@string/entity_status_confirmed</item>
+        <item>@string/entity_status_completed</item>
+        <item>@string/entity_status_cancelled</item>
+    </string-array>
+    <string-array name="entity_urgent_filter_labels">
+        <item>Любая срочность</item>
+        <item>Срочные</item>
+        <item>Обычные</item>
+    </string-array>
+    <string-array name="entity_status_values">
+        <item>created</item>
+        <item>confirmed</item>
+        <item>completed</item>
+        <item>cancelled</item>
+    </string-array>
+    <string-array name="entity_form_status_labels">
+        <item>@string/entity_status_created</item>
+        <item>@string/entity_status_confirmed</item>
+        <item>@string/entity_status_completed</item>
+        <item>@string/entity_status_cancelled</item>
+    </string-array>
+</resources>

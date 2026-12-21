@@ -221,13 +221,31 @@ public class AuthService {
 		var d = ru.mirea.blood.security.CurrentUser.details();
 		if (d == null)
 			throw new ApiException(HttpStatus.UNAUTHORIZED, "Требуется авторизация");
+		if (oldPassword == null || oldPassword.isBlank()
+				|| newPassword == null || newPassword.isBlank()) {
+			throw new ApiException(HttpStatus.BAD_REQUEST, "Введите текущий и новый пароль");
+		}
 		AppUser u = d.getUser();
 		if (!encoder.matches(oldPassword, u.getPasswordHash()))
 			throw new ApiException(HttpStatus.BAD_REQUEST, "Неверный текущий пароль");
-		validatePassword(newPassword);
+		validateChangedPassword(newPassword);
+		if (encoder.matches(newPassword, u.getPasswordHash())) {
+			throw new ApiException(HttpStatus.BAD_REQUEST, "Новый пароль должен отличаться от текущего");
+		}
 		u.setPasswordHash(encoder.encode(newPassword));
 		u.setTemporaryPassword(false);
 		users.save(u);
+	}
+	private void validateChangedPassword(String password) {
+		if (password.length() < 10 || password.length() > 200
+				|| !password.matches(".*[A-Z].*")
+				|| !password.matches(".*[a-z].*")
+				|| !password.matches(".*\\d.*")
+				|| !password.matches(".*[^A-Za-z0-9\\s].*")) {
+			throw new ApiException(
+					HttpStatus.BAD_REQUEST,
+					"Пароль должен содержать 10–200 символов, заглавную и строчную буквы, цифру и специальный символ");
+		}
 	}
 	private void validatePassword(String p) {
 		if (p == null || p.length() < 10 || p.length() > 200 || !p.matches(".*[A-Z].*") || !p.matches(".*[a-z].*")

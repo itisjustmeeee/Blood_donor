@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText
+            android:id="@+id/form_external_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_external_code"
+            android:inputType="text"
+            android:maxLength="50"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/form_donor_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/form_donor_label" />
+
+        <Spinner
+            android:id="@+id/form_donor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/form_donation_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_date_hint"
+            android:inputType="date"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/form_status_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/form_status_label" />
+
+        <Spinner
+            android:id="@+id/form_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/form_blood_volume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_volume_hint"
+            android:inputType="number"
+            android:maxLength="3"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/form_priority_score"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_priority_hint"
+            android:inputType="number"
+            android:maxLength="3"
+            android:singleLine="true" />
+
+        <CheckBox
+            android:id="@+id/form_urgent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/form_urgent" />
+
+        <EditText
+            android:id="@+id/form_tags"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_tags_hint"
+            android:inputType="textCapSentences"
+            android:maxLength="1100"
+            android:singleLine="false" />
+
+        <EditText
+            android:id="@+id/form_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/form_description_hint"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="500"
+            android:minLines="3" />
+
+        <Button
+            android:id="@+id/form_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/form_save" />
+    </LinearLayout>
+</ScrollView>
