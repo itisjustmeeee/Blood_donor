@@ -38,6 +38,7 @@ ru\mirea\blood\domain\Donation.class
 ru\mirea\blood\dto\BulkResult.class
 ru\mirea\blood\dto\ItemDto.class
 ru\mirea\blood\filter\DonationRequestSpecification.class
+ru\mirea\blood\controller\HealthController.class
 ru\mirea\blood\domain\BloodBatch.class
 ru\mirea\blood\security\CurrentUser.class
 ru\mirea\blood\dto\DonationRecordRequest.class

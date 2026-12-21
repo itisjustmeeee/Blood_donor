@@ -10,51 +10,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="749ce365-8081-4ad9-8114-bfcbc2be8392" name="Changes" comment="Changes">
-      <change afterPath="$PROJECT_DIR$/app/src/androidTest/java/ru/mirea/blood_donor/android_client/ExampleInstrumentedTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/blood_donor/android_client/MainActivity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/values-night/themes.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/colors.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/values/themes.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/ru/mirea/blood_donor/android_client/ExampleUnitTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Blood_donor.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/information_schema.FNRwLQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/pg_catalog.0S1ZNQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/6b291023-b40d-4515-ba1a-623aa02ed82c/storage_v2/_src_/database/blood_donor.4ZOXtA/schema/public.abK9xQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/Donation.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/Donation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/MedicalExamination.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/domain/MedicalExamination.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/config/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
@@ -173,13 +130,13 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="ensembleEnabled" value="true" />
-        <option name="ensembleTierId" value="balance" />
+        <option name="fusionEnabled" value="true" />
+        <option name="fusionTierId" value="balance" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="ensemble" />
+            <option name="modelValue" value="fusion" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -198,10 +155,11 @@
     &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;android&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
@@ -316,6 +274,18 @@
       <updated>1797780286027</updated>
     </task>
     <servers />
+  </component>
+  <component name="TrajectoryHostState">
+    <option name="hosts">
+      <list>
+        <HostState>
+          <option name="agentId" value="android-studio-agent-v2" />
+          <option name="conversationId" value="d42dc779-a632-499f-b56c-4d4cadaf6825" />
+          <option name="hostId" value="TOOL_WINDOW" />
+          <option name="wasEmpty" value="true" />
+        </HostState>
+      </list>
+    </option>
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />

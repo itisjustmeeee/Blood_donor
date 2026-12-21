@@ -39,6 +39,7 @@ public class SecurityConfig {
 
                 // Авторизация
                 .requestMatchers(
+                    "/api/health",
                     "/api/auth/login",
     				"/api/auth/register",
     				"/api/auth/refresh"
