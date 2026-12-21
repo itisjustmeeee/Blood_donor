@@ -20,6 +20,10 @@ import ru.mirea.blood.service.ItemService;
 import ru.mirea.blood.security.CurrentUser;
 
 import java.nio.charset.StandardCharsets;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -81,19 +85,31 @@ public class ItemController {
     }
 
 
-    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR')")
     @PostMapping
     public ItemDto create(@Valid @RequestBody ItemRequest request) {
         return items.create(request);
     }
 
-    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR')")
     @PutMapping("/{id}")
     public ItemDto update(
             @PathVariable UUID id,
             @Valid @RequestBody ItemRequest request
     ) {
         return items.update(id, request);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{id}/approve")
+    public ItemDto approve(@PathVariable UUID id) {
+        return items.reviewDonationRequest(id, "confirmed");
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{id}/reject")
+    public ItemDto reject(@PathVariable UUID id) {
+        return items.reviewDonationRequest(id, "cancelled");
     }
 
     @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
@@ -289,18 +305,64 @@ public class ItemController {
 
     @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
     @GetMapping("/export")
-    public ResponseEntity<byte[]> export() {
-        String csv =
-                "externalCode,donorId,donationDate,status,urgent,"
-                + "priorityScore,bloodVolumeGoal,description,archived\n";
-
+    public ResponseEntity<byte[]> export() throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (Writer writer = new OutputStreamWriter(output, StandardCharsets.UTF_8)) {
+            writer.write('\uFEFF');
+            writeCsvRow(writer, List.of(
+                    "externalCode", "donorId", "donationDate", "status", "urgent",
+                    "priorityScore", "bloodVolumeGoal", "description", "archived",
+                    "donorName", "bloodGroup", "tags"));
+            int pageNumber = 0;
+            Page<ItemDto> page;
+            do {
+                page = items.list(
+                        null, null, null, null, null, null, null, null,
+                        "createdAt,desc", pageNumber++, 100);
+                for (ItemDto item : page.getContent()) {
+                    List<String> tags = item.tags() == null
+                            ? List.of()
+                            : item.tags().stream().sorted().toList();
+                    writeCsvRow(writer, List.of(
+                            csvValue(item.externalCode()),
+                            csvValue(item.donorId()),
+                            csvValue(item.donationDate()),
+                            csvValue(item.status()),
+                            Boolean.toString(item.urgent()),
+                            Integer.toString(item.priorityScore()),
+                            Integer.toString(item.bloodVolumeGoal()),
+                            csvValue(item.description()),
+                            Boolean.toString(item.archived()),
+                            csvValue(item.donorName()),
+                            csvValue(item.donorBloodGroup()),
+                            String.join("|", tags)));
+                }
+            } while (page.hasNext());
+        }
         return ResponseEntity.ok()
                 .header(
                         HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=items.csv"
+                        "attachment; filename=\"donation-requests.csv\""
                 )
-                .contentType(MediaType.parseMediaType("text/csv"))
-                .body(csv.getBytes(StandardCharsets.UTF_8));
+                .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
+                .body(output.toByteArray());
+    }
+
+    private void writeCsvRow(Writer writer, List<String> fields) throws IOException {
+        for (int i = 0; i < fields.size(); i++) {
+            if (i > 0) {
+                writer.write(',');
+            }
+            String value = fields.get(i) == null ? "" : fields.get(i);
+            writer.write('"');
+            writer.write(value.replace("\"", "\"\""));
+            writer.write('"');
+        }
+        writer.write("\r\n");
+    }
+
+    private String csvValue(Object value) {
+        return value == null ? "" : value.toString();
     }
 
     @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")

@@ -10,9 +10,12 @@ public class MedicalExamination {
 	@GeneratedValue
 	@Column(name = "api_id")
 	private UUID id;
-	@OneToOne(optional = false)
+	@OneToOne
 	@JoinColumn(name = "request_uuid", referencedColumnName = "api_id", unique = true)
 	private DonationRequest request;
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "appointment_request_uuid", unique = true)
+	private MedicalExaminationAppointmentRequest appointmentRequest;
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "doctor_uuid", referencedColumnName = "id")
 		private Doctor doctor;
@@ -41,6 +44,12 @@ public class MedicalExamination {
 	}
 	public void setRequest(DonationRequest v) {
 		request = v;
+	}
+	public MedicalExaminationAppointmentRequest getAppointmentRequest() {
+		return appointmentRequest;
+	}
+	public void setAppointmentRequest(MedicalExaminationAppointmentRequest appointmentRequest) {
+		this.appointmentRequest = appointmentRequest;
 	}
 	public Doctor getDoctor() {
     	return doctor;

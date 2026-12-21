@@ -21,13 +21,15 @@ public class ItemService {
 	private final TagRepository tags;
 	private final ItemNoteRepository notes;
 	private final AuditRepository audit;
+	private final MedicalExaminationRepository examinations;
 	public ItemService(DonationRequestRepository r, DonorRepository d, TagRepository t, ItemNoteRepository n,
-			AuditRepository a) {
+			AuditRepository a, MedicalExaminationRepository examinations) {
 		requests = r;
 		donors = d;
 		tags = t;
 		notes = n;
 		audit = a;
+		this.examinations = examinations;
 	}
 	private DonationRequest getEntity(UUID id) {
     	DonationRequest request = requests.findById(id)
@@ -145,6 +147,12 @@ public class ItemService {
            	 	"Требуется авторизация"
     		);
 		}
+		if (CurrentUser.has("ROLE_ADMIN")) {
+    		throw new ApiException(
+        		HttpStatus.FORBIDDEN,
+        		"Администратор рассматривает заявки и не подаёт их"
+    		);
+		}
 
 		String externalCode = in.externalCode().trim();
 
@@ -183,11 +191,16 @@ public class ItemService {
 		if (d.getAge() < 18 || d.getWeight() < 50)
 			throw new ApiException(HttpStatus.BAD_REQUEST,
 					"К донации допускаются доноры старше 18 лет и весом не менее 50 кг");
+		if (!examinations.existsAcceptedForDonor(d.getId())) {
+			throw new ApiException(
+					HttpStatus.CONFLICT,
+					"Сначала необходимо пройти медосмотр с допуском к донации");
+		}
 		DonationRequest r = new DonationRequest();
 		r.setExternalCode(externalCode);
 		r.setDonor(d);
 		r.setDonationDate(in.donationDate());
-		r.setStatus(in.status());
+		r.setStatus("created");
 		r.setUrgent(in.urgent());
 		r.setPriorityScore(in.priorityScore());
 		r.setBloodVolumeGoal(in.bloodVolumeGoal());
@@ -199,6 +212,18 @@ public class ItemService {
 	}
 	public ItemDto update(UUID id, ItemRequest in) {
 		DonationRequest r = getEntity(id);
+		var details = CurrentUser.details();
+		boolean privileged = details.getAuthorities().stream()
+        	.anyMatch(a ->
+                a.getAuthority().equals("ROLE_ADMIN")
+                || a.getAuthority().equals("ROLE_EDITOR")
+        	);
+		if (!Objects.equals(r.getStatus(), in.status())) {
+    		throw new ApiException(
+        		HttpStatus.FORBIDDEN,
+        		"Статус заявки изменяется только при её рассмотрении администратором"
+    		);
+		}
 
 		String newExternalCode = in.externalCode().trim();
 
@@ -239,14 +264,6 @@ public class ItemService {
     		);
 		}
 
-		var details = CurrentUser.details();
-
-		boolean privileged = details.getAuthorities().stream()
-        	.anyMatch(a ->
-                a.getAuthority().equals("ROLE_ADMIN")
-                || a.getAuthority().equals("ROLE_EDITOR")
-        	);
-
 		if (!privileged && (
         	d.getUser() == null
         	|| !Objects.equals(d.getUser().getId(), details.getId())
@@ -269,6 +286,26 @@ public class ItemService {
 		r = requests.save(r);
 		audit("UPDATE", "DONATION_REQUEST", r.getId(), "Изменена заявка " + r.getExternalCode());
 		return toDto(r);
+	}
+	public ItemDto reviewDonationRequest(UUID id, String status) {
+		DonationRequest request = getEntity(id);
+		if (!"created".equals(request.getStatus())) {
+    		throw new ApiException(
+        		HttpStatus.CONFLICT,
+        		"Рассмотреть можно только новую заявку"
+    		);
+		}
+		request.setStatus(status);
+		request.setUpdatedAt(Instant.now());
+		request = requests.save(request);
+		audit(
+        		"confirmed".equals(status) ? "APPROVE" : "REJECT",
+        		"DONATION_REQUEST",
+        		request.getId(),
+        		"Заявка " + request.getExternalCode()
+        				+ ("confirmed".equals(status) ? " одобрена" : " отклонена")
+		);
+		return toDto(request);
 	}
 	private void applyTags(DonationRequest r, Set<String> names) {
     	if (names == null) {
@@ -322,9 +359,16 @@ public class ItemService {
 					case "archive" -> r.setArchived(true);
 					case "restore" -> r.setArchived(false);
 					case "status" -> {
+						if (!CurrentUser.has("ROLE_ADMIN")) {
+							throw new ApiException(
+									HttpStatus.FORBIDDEN,
+									"Изменять статус заявок может только администратор");
+						}
 						if (b.status() == null
-								|| !List.of("created", "confirmed", "completed", "cancelled").contains(b.status()))
-							throw new ApiException(HttpStatus.BAD_REQUEST, "Некорректный статус");
+								|| !List.of("confirmed", "cancelled").contains(b.status()))
+							throw new ApiException(HttpStatus.BAD_REQUEST, "Администратор может только одобрить или отклонить заявку");
+						if (!"created".equals(r.getStatus()))
+							throw new ApiException(HttpStatus.CONFLICT, "Рассмотреть можно только новую заявку");
 						r.setStatus(b.status());
 					}
 					case "add_tag" -> {
