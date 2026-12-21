@@ -2,6 +2,7 @@ ru\mirea\blood\dto\UpdateUserRequest.class
 ru\mirea\blood\dto\TokenResponse.class
 ru\mirea\blood\repository\AuditRepository.class
 ru\mirea\blood\security\AppUserDetails.class
+ru\mirea\blood\dto\BloodBatchCreateRequest.class
 ru\mirea\blood\domain\DonationRequest.class
 ru\mirea\blood\filter\CorrelationIdFilter.class
 ru\mirea\blood\repository\DashboardRepository.class
@@ -11,6 +12,7 @@ ru\mirea\blood\dto\MedicalExaminationAppointmentDto.class
 ru\mirea\blood\controller\MedicalWorkflowController.class
 ru\mirea\blood\repository\RefreshSessionRepository.class
 ru\mirea\blood\controller\ItemController.class
+ru\mirea\blood\controller\ItemController$CsvImportRow.class
 ru\mirea\blood\dto\CreateUserRequest.class
 ru\mirea\blood\dto\TagDto.class
 ru\mirea\blood\config\OpenApiConfig.class
@@ -68,6 +70,7 @@ ru\mirea\blood\domain\AuditRecord.class
 ru\mirea\blood\controller\AnalyticsController.class
 ru\mirea\blood\dto\UserDto.class
 ru\mirea\blood\repository\UserRepository.class
+ru\mirea\blood\service\BloodBatchService.class
 ru\mirea\blood\domain\Tag.class
 ru\mirea\blood\service\ItemService.class
 ru\mirea\blood\controller\BloodGroupController.class

@@ -9,6 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 
 import ru.mirea.blood.domain.DonationRequest;
 import ru.mirea.blood.domain.ItemNote;
@@ -23,11 +26,18 @@ import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.io.StringReader;
 import java.io.Writer;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/donations-requests")
@@ -303,7 +313,7 @@ public class ItemController {
         noteRepo.delete(note);
     }
 
-    @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
     @GetMapping("/export")
     public ResponseEntity<byte[]> export() throws IOException {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
@@ -365,52 +375,229 @@ public class ItemController {
         return value == null ? "" : value.toString();
     }
 
-    @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
     @PostMapping("/import/preview")
     public Map<String, Object> preview(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "create") String mode
     ) throws java.io.IOException {
-
+        requireCreateMode(mode);
+        List<Map<String, Object>> errors = new ArrayList<>();
+        Set<String> codes = new HashSet<>();
         int valid = 0;
-        int invalid = 0;
-
-        String[] rows = new String(file.getBytes(), StandardCharsets.UTF_8)
-                .split("\\R");
-
-        for (int i = 1; i < rows.length; i++) {
-            String[] columns = rows[i].split(",");
-
-            if (columns.length >= 6
-                    && !columns[0].trim().isEmpty()
-                    && !columns[1].trim().isEmpty()) {
+        for (CsvImportRow row : parseImport(file)) {
+            try {
+                if (row.parseError() != null) {
+                    throw new ApiException(HttpStatus.BAD_REQUEST, row.parseError());
+                }
+                if (!codes.add(row.request().externalCode())) {
+                    throw new ApiException(HttpStatus.CONFLICT, "Повторный внешний код в CSV");
+                }
+                items.validateImported(row.request());
                 valid++;
-            } else {
-                invalid++;
+            } catch (ApiException | IllegalArgumentException exception) {
+                errors.add(Map.of("row", row.rowNumber(), "message", safeMessage(exception)));
             }
         }
-
         return Map.of(
                 "validRows", valid,
-                "invalidRows", invalid,
+                "invalidRows", errors.size(),
                 "mode", mode,
-                "errors", List.of()
+                "errors", errors
         );
     }
 
-    @PreAuthorize("hasAnyRole('EDITOR', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DONOR', 'EDITOR', 'ADMIN')")
     @PostMapping("/import/apply")
     public Map<String, Object> apply(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "create") String mode
     ) throws java.io.IOException {
-
-        var previewResult = preview(file, mode);
-
+        requireCreateMode(mode);
+        List<Map<String, Object>> errors = new ArrayList<>();
+        Set<String> codes = new HashSet<>();
+        int applied = 0;
+        List<CsvImportRow> rows = parseImport(file);
+        for (CsvImportRow row : rows) {
+            try {
+                if (row.parseError() != null) {
+                    throw new ApiException(HttpStatus.BAD_REQUEST, row.parseError());
+                }
+                if (!codes.add(row.request().externalCode())) {
+                    throw new ApiException(HttpStatus.CONFLICT, "Повторный внешний код в CSV");
+                }
+                items.createImported(row.request());
+                applied++;
+            } catch (ApiException | IllegalArgumentException exception) {
+                errors.add(Map.of("row", row.rowNumber(), "message", safeMessage(exception)));
+            }
+        }
         return Map.of(
-                "applied", previewResult.get("validRows"),
-                "skipped", previewResult.get("invalidRows"),
-                "mode", mode
+                "applied", applied,
+                "skipped", errors.size(),
+                "mode", mode,
+                "errors", errors
         );
+    }
+
+    private List<CsvImportRow> parseImport(MultipartFile file) throws java.io.IOException {
+        if (file.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "CSV-файл пуст");
+        }
+        if (file.getSize() > 10L * 1024 * 1024) {
+            throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "Размер CSV не должен превышать 10 МБ");
+        }
+        String content = new String(file.getBytes(), StandardCharsets.UTF_8);
+        if (content.startsWith("\uFEFF")) {
+            content = content.substring(1);
+        }
+        CSVFormat format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setIgnoreEmptyLines(true)
+                .setTrim(true)
+                .build();
+        try (CSVParser parser = CSVParser.parse(new StringReader(content), format)) {
+            Set<String> headers = parser.getHeaderMap().keySet();
+            Set<String> requiredHeaders = new HashSet<>(Set.of("donationDate", "bloodVolumeGoal"));
+            if (!CurrentUser.has("ROLE_DONOR")) {
+                requiredHeaders.add("externalCode");
+            }
+            if (!headers.containsAll(requiredHeaders)) {
+                throw new ApiException(
+                        HttpStatus.BAD_REQUEST,
+                        "CSV должен содержать " + String.join(", ", requiredHeaders)
+                );
+            }
+            List<CSVRecord> records = parser.getRecords();
+            if (records.size() > 5000) {
+                throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "CSV не должен содержать более 5000 строк");
+            }
+            List<CsvImportRow> result = new ArrayList<>();
+            for (CSVRecord record : records) {
+                int rowNumber = Math.toIntExact(record.getRecordNumber() + 1);
+                if (!record.isConsistent()) {
+                    throw new ApiException(
+                            HttpStatus.BAD_REQUEST,
+                            "Некорректное число колонок в строке " + rowNumber
+                    );
+                }
+                try {
+                    result.add(new CsvImportRow(rowNumber, toItemRequest(record)));
+                } catch (ApiException | IllegalArgumentException exception) {
+                    result.add(new CsvImportRow(rowNumber, null, safeMessage(exception)));
+                }
+            }
+            return result;
+        } catch (IOException exception) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Некорректный CSV: " + safeMessage(exception));
+        } catch (IllegalArgumentException exception) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Не удалось прочитать CSV: " + safeMessage(exception));
+        }
+    }
+
+    private ItemRequest toItemRequest(CSVRecord record) {
+        boolean donorImport = CurrentUser.has("ROLE_DONOR");
+        String externalCode = donorImport
+                ? "REQ-" + UUID.randomUUID()
+                : csvField(record, "externalCode", true);
+        if (externalCode.length() > 50) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "externalCode длиннее 50 символов");
+        }
+        UUID donorId = donorImport
+                ? items.currentDonorId()
+                : parseUuid(csvField(record, "donorId", true), "donorId");
+        LocalDate donationDate;
+        try {
+            donationDate = LocalDate.parse(csvField(record, "donationDate", true));
+        } catch (DateTimeParseException exception) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "donationDate должна быть в формате ГГГГ-ММ-ДД");
+        }
+        int bloodVolumeGoal = parseInteger(csvField(record, "bloodVolumeGoal", true), "bloodVolumeGoal");
+        int priorityScore = parseInteger(csvField(record, "priorityScore", false), "priorityScore", 0);
+        if (bloodVolumeGoal < 1 || bloodVolumeGoal > 450) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bloodVolumeGoal должен быть от 1 до 450");
+        }
+        if (priorityScore < 0 || priorityScore > 100) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "priorityScore должен быть от 0 до 100");
+        }
+        String description = csvField(record, "description", false);
+        if (description.length() > 500) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "description длиннее 500 символов");
+        }
+        Set<String> tags = csvField(record, "tags", false).isBlank()
+                ? Set.of()
+                : java.util.Arrays.stream(csvField(record, "tags", false).split("\\|"))
+                        .map(String::trim)
+                        .filter(tag -> !tag.isEmpty())
+                        .collect(Collectors.toSet());
+        if (tags.size() > 20 || tags.stream().anyMatch(tag -> tag.length() > 50)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "В CSV допускается не более 20 тегов по 50 символов");
+        }
+        String urgentValue = csvField(record, "urgent", false);
+        if (!urgentValue.isEmpty() && !urgentValue.equalsIgnoreCase("true")
+                && !urgentValue.equalsIgnoreCase("false")) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "urgent должен быть true или false");
+        }
+        return new ItemRequest(
+                externalCode,
+                donorId,
+                donationDate,
+                "created",
+                "true".equalsIgnoreCase(urgentValue),
+                priorityScore,
+                bloodVolumeGoal,
+                description.isEmpty() ? null : description,
+                tags,
+                null
+        );
+    }
+
+    private String csvField(CSVRecord record, String name, boolean required) {
+        String value = record.isMapped(name) ? record.get(name).trim() : "";
+        if (required && value.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, name + " обязателен");
+        }
+        return value;
+    }
+
+    private int parseInteger(String value, String field) {
+        return parseInteger(value, field, Integer.MIN_VALUE);
+    }
+
+    private int parseInteger(String value, String field, int defaultValue) {
+        if (value.isEmpty() && defaultValue != Integer.MIN_VALUE) {
+            return defaultValue;
+        }
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException exception) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, field + " должен быть целым числом");
+        }
+    }
+
+    private UUID parseUuid(String value, String field) {
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException exception) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, field + " должен быть UUID");
+        }
+    }
+
+    private String safeMessage(Exception exception) {
+        String message = exception.getMessage();
+        return message == null || message.isBlank() ? "Некорректная строка" : message;
+    }
+
+    private void requireCreateMode(String mode) {
+        if (!"create".equalsIgnoreCase(mode)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Поддерживается только режим импорта create");
+        }
+    }
+
+    private record CsvImportRow(int rowNumber, ItemRequest request, String parseError) {
+        private CsvImportRow(int rowNumber, ItemRequest request) {
+            this(rowNumber, request, null);
+        }
     }
 }

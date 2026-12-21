@@ -5,6 +5,7 @@ import org.springframework.context.annotation.*;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -44,6 +45,7 @@ public class SecurityConfig {
     				"/api/auth/register",
     				"/api/auth/refresh"
                 ).permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/blood-group").permitAll()
 
                 // Проверка состояния приложения
                 .requestMatchers(

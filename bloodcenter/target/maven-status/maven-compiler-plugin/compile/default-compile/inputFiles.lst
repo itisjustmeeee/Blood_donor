@@ -25,6 +25,7 @@ C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\s
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\domain\Role.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\domain\Tag.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\dto\AuditDto.java
+C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\dto\BloodBatchCreateRequest.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\dto\BulkRequest.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\dto\BulkResult.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\dto\CreatedUserResponse.java
@@ -74,5 +75,6 @@ C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\s
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\security\PasswordPolicy.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\service\AuditService.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\service\AuthService.java
+C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\service\BloodBatchService.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\service\ItemService.java
 C:\Users\rovian\Blood_donor\bloodcenter\src\main\java\ru\mirea\project\backend\src\main\java\ru\mirea\blood\service\MedicalWorkflowService.java

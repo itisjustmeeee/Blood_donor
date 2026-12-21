@@ -10,12 +10,23 @@ public interface MedicalExaminationRepository extends JpaRepository<MedicalExami
     @Query("""
         select case when count(examination) > 0 then true else false end
         from MedicalExamination examination
-        left join examination.appointmentRequest appointment
-        left join examination.request donationRequest
         where lower(examination.admissionStatus) = 'accepted'
-          and (appointment.donor.id = :donorId or donationRequest.donor.id = :donorId)
+          and examination.appointmentRequest.donor.id = :donorId
         """)
-    boolean existsAcceptedForDonor(UUID donorId);
+    boolean existsAcceptedViaAppointmentForDonor(UUID donorId);
+
+    @Query("""
+        select case when count(examination) > 0 then true else false end
+        from MedicalExamination examination
+        where lower(examination.admissionStatus) = 'accepted'
+          and examination.request.donor.id = :donorId
+        """)
+    boolean existsAcceptedViaDonationRequestForDonor(UUID donorId);
+
+    default boolean existsAcceptedForDonor(UUID donorId) {
+        return existsAcceptedViaAppointmentForDonor(donorId)
+                || existsAcceptedViaDonationRequestForDonor(donorId);
+    }
 
     @Override
     @EntityGraph(attributePaths = {
@@ -27,9 +38,13 @@ public interface MedicalExaminationRepository extends JpaRepository<MedicalExami
         select distinct examination
         from MedicalExamination examination
         left join examination.appointmentRequest appointment
+        left join appointment.donor appointmentDonor
+        left join appointmentDonor.user appointmentUser
         left join examination.request donationRequest
-        where appointment.donor.user.id = :userId
-           or donationRequest.donor.user.id = :userId
+        left join donationRequest.donor requestDonor
+        left join requestDonor.user requestUser
+        where appointmentUser.id = :userId
+           or requestUser.id = :userId
         """)
     @EntityGraph(attributePaths = {
         "request", "request.donor", "appointmentRequest", "appointmentRequest.donor", "doctor"

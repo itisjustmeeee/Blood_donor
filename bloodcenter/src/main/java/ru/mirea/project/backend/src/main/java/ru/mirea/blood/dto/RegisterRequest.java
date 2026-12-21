@@ -2,6 +2,7 @@
 package ru.mirea.blood.dto;
 
 import jakarta.validation.constraints.*;
+import java.util.UUID;
 
 public record RegisterRequest(
 
@@ -20,12 +21,16 @@ public record RegisterRequest(
 
     @Min(value = 18, message = "Возраст должен быть не менее 18 лет")
     @Max(value = 120, message = "Некорректный возраст")
-    int age,
+    Integer age,
 
     @Size(max = 30, message = "Слишком длинное значение пола")
     String gender,
 
     @Min(value = 50, message = "Вес должен быть не менее 50 кг")
     @Max(value = 300, message = "Некорректный вес")
-    int weight
+    Integer weight,
+
+    String role,
+
+    UUID bloodGroupId
 ) {}

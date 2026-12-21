@@ -24,6 +24,8 @@ public class AuthService {
 	private final AuditRepository audit;
 	private final DonorRepository donors;
 	private final RoleRepository roles;
+	private final DoctorRepository doctors;
+	private final BloodGroupRepository bloodGroups;
 	public AuthService(
         UserRepository u,
         RefreshSessionRepository s,
@@ -32,7 +34,9 @@ public class AuthService {
         @Value("${app.jwt.refresh-expiration-ms:604800000}") long ms,
         AuditRepository a,
         DonorRepository d,
-        RoleRepository r
+        RoleRepository r,
+        DoctorRepository doctors,
+        BloodGroupRepository bloodGroups
 	) {
     	users = u;
     	sessions = s;
@@ -42,6 +46,8 @@ public class AuthService {
     	audit = a;
     	donors = d;
     	roles = r;
+		this.doctors = doctors;
+		this.bloodGroups = bloodGroups;
 	}
 	public UserDto register(RegisterRequest in) {
 
@@ -57,10 +63,36 @@ public class AuthService {
 
     	validatePassword(in.password());
 
-    	Role donorRole = roles.findByName("ROLE_DONOR")
-        	.orElseThrow(() -> new IllegalStateException(
-            	"В базе данных отсутствует роль ROLE_DONOR"
-        	));
+		String roleName = in.role() == null || in.role().isBlank()
+				? "ROLE_DONOR"
+				: in.role().trim().toUpperCase(Locale.ROOT);
+		if (!Set.of("ROLE_DONOR", "ROLE_ADMIN").contains(roleName)) {
+			throw new ApiException(
+					HttpStatus.BAD_REQUEST,
+					"Для самостоятельной регистрации доступна роль донора или врача"
+			);
+		}
+		BloodGroup donorBloodGroup = null;
+        if ("ROLE_DONOR".equals(roleName)) {
+            if (in.age() == null || in.weight() == null
+                    || in.gender() == null || in.gender().isBlank()) {
+                throw new ApiException(
+                        HttpStatus.BAD_REQUEST,
+                        "Для регистрации донора укажите возраст, пол и вес"
+                );
+            }
+            if (in.bloodGroupId() == null) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "Выберите группу крови");
+            }
+            donorBloodGroup = bloodGroups.findById(in.bloodGroupId())
+                    .filter(BloodGroup::isEnabled)
+                    .orElseThrow(() -> new ApiException(
+                            HttpStatus.BAD_REQUEST, "Выбранная группа крови недоступна"));
+        }
+		Role role = roles.findByName(roleName)
+				.orElseThrow(() -> new IllegalStateException(
+						"В базе данных отсутствует роль " + roleName
+				));
 
     	AppUser user = new AppUser();
     	user.setUsername(username);
@@ -69,24 +101,30 @@ public class AuthService {
     	user.setActive(true);
     	user.setTemporaryPassword(false);
     	user.setFailedAttempts(0);
-    	user.setRoles(Set.of(donorRole));
+		user.setRoles(Set.of(role));
     	user.setUpdatedAt(Instant.now());
 
     	user = users.save(user);
 
-    	Donor donor = new Donor();
-    	donor.setUser(user);
-    	donor.setFullName(fullName);
-		donor.setEmail(username);
-    	donor.setAge(in.age());
-    	donor.setGender(
-        	in.gender() == null ? null : in.gender().trim()
-    	);
-    	donor.setWeight(in.weight());
-    	donor.setActive(true);
-    	donor.setUpdatedAt(Instant.now());
-
-    	donors.save(donor);
+        if ("ROLE_DONOR".equals(roleName)) {
+			Donor donor = new Donor();
+			donor.setUser(user);
+			donor.setFullName(fullName);
+			donor.setEmail(username);
+			donor.setAge(in.age());
+			donor.setGender(in.gender().trim());
+			donor.setWeight(in.weight());
+			donor.setBloodGroup(donorBloodGroup);
+			donor.setActive(true);
+			donor.setUpdatedAt(Instant.now());
+			donors.save(donor);
+		} else {
+			Doctor doctor = new Doctor();
+			doctor.setUser(user);
+			doctor.setFullName(fullName);
+			doctor.setEmail(username);
+			doctors.save(doctor);
+		}
 
     	AuditRecord record = new AuditRecord();
     	record.setUserId(user.getId());

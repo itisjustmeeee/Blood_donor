@@ -8,10 +8,44 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="NONE" />
   </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="ensemble" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="749ce365-8081-4ad9-8114-bfcbc2be8392" name="Changes" comment="Changes">
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/model/CsvApplyResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/model/CsvApplyResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/model/RegisterRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/model/RegisterRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/DonationsActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/DonationsActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityDetailActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityDetailActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityFormActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityFormActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityListActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/EntityListActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/MainActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/MainActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/RegisterActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/RegisterActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/adapter/NoteAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/ru/mirea/project/android/ui/adapter/NoteAdapter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_register.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_register.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/item_note.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/item_note.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/AuxiliaryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/controller/ItemController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/dto/RegisterRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/dto/RegisterRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/BloodBatchRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/BloodBatchRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/DonationRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/repository/MedicalExaminationRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/ItemService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/MedicalWorkflowService.java" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/src/main/java/ru/mirea/project/backend/src/main/java/ru/mirea/blood/service/MedicalWorkflowService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/bloodcenter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
@@ -130,13 +164,13 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="fusionEnabled" value="true" />
-        <option name="fusionTierId" value="balance" />
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="fusion" />
+            <option name="modelValue" value="ensemble" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -149,30 +183,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;android&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Android App.app.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "android",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;,
-      &quot;mysql_aurora&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql",
+      "mysql_aurora"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\rovian\Blood_donor" />
@@ -244,17 +285,6 @@
       <method v="2">
         <option name="Android.Gradle.BeforeRunTask" enabled="true" />
       </method>
-    </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="BloodDonorAndroid" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="BloodDonorAndroid" />
-      <option name="filePath" />
-      <method v="2" />
     </configuration>
   </component>
   <component name="SharedIndexes">

@@ -417,6 +417,11 @@ public final class EntityDetailActivity extends AppCompatActivity
 
     @Override
     public void onNoteLongClick(NoteDto note) {
+        onNoteDeleteClick(note);
+    }
+
+    @Override
+    public void onNoteDeleteClick(NoteDto note) {
         if (!canManageNote(note)) {
             Toast.makeText(this, R.string.note_edit_denied, Toast.LENGTH_SHORT).show();
             return;
@@ -528,7 +533,8 @@ public final class EntityDetailActivity extends AppCompatActivity
         });
     }
 
-    private boolean canManageNote(NoteDto note) {
+    @Override
+    public boolean canManageNote(NoteDto note) {
         SessionManager sessions = SessionManager.getInstance(getApplicationContext());
         if (sessions.hasRole("ADMIN") || sessions.hasRole("EDITOR")) {
             return true;

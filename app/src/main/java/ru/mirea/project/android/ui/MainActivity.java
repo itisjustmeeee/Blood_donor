@@ -95,6 +95,8 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, DonationsActivity.class)));
 
         if (sessionManager.hasRole("ADMIN")) {
+            addMenuItem(R.string.menu_blood_batches, () ->
+                    startActivity(new Intent(this, BloodBatchesActivity.class)));
             addMenuItem(R.string.menu_users, () ->
                     startActivity(new Intent(this, UsersActivity.class)));
             addMenuItem(R.string.menu_audit, () ->

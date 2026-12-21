@@ -75,6 +75,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:text="@string/register_role_hint" />
+
+        <RadioGroup
+            android:id="@+id/register_role"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/register_role_donor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/register_role_donor" />
+
+            <RadioButton
+                android:id="@+id/register_role_doctor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/register_role_doctor" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/register_gender_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/register_gender_hint" />
 
         <RadioGroup
@@ -105,6 +132,19 @@
             android:inputType="number"
             android:maxLength="3"
             android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/register_blood_group_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/register_blood_group_hint" />
+
+        <Spinner
+            android:id="@+id/register_blood_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
 
         <TextView
             android:id="@+id/register_error"

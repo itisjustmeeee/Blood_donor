@@ -139,6 +139,47 @@ public class ItemService {
 		return requests.findAll(spec, p).map(this::toDto);
 	}
 	public ItemDto create(ItemRequest in) {
+		return create(in, false);
+	}
+
+	public ItemDto createImported(ItemRequest in) {
+		return create(in, true);
+	}
+
+	public void validateImported(ItemRequest in) {
+		validateCreate(in, true);
+	}
+
+	public UUID currentDonorId() {
+		var details = CurrentUser.details();
+		if (details == null) {
+			throw new ApiException(HttpStatus.UNAUTHORIZED, "Требуется авторизация");
+		}
+		return donors.findByUser_Id(details.getId())
+				.orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Профиль донора не найден"))
+				.getId();
+	}
+
+	private ItemDto create(ItemRequest in, boolean imported) {
+		Donor d = validateCreate(in, imported);
+		String externalCode = in.externalCode().trim();
+
+		DonationRequest r = new DonationRequest();
+		r.setExternalCode(externalCode);
+		r.setDonor(d);
+		r.setDonationDate(in.donationDate());
+		r.setStatus("created");
+		r.setUrgent(in.urgent());
+		r.setPriorityScore(in.priorityScore());
+		r.setBloodVolumeGoal(in.bloodVolumeGoal());
+		r.setDescription(in.description());
+		applyTags(r, in.tags());
+		r = requests.save(r);
+		audit("CREATE", "DONATION_REQUEST", r.getId(), "Создана заявка " + r.getExternalCode());
+		return toDto(r);
+	}
+
+	private Donor validateCreate(ItemRequest in, boolean imported) {
 		var details = CurrentUser.details();
 
 		if (details == null) {
@@ -147,7 +188,7 @@ public class ItemService {
            	 	"Требуется авторизация"
     		);
 		}
-		if (CurrentUser.has("ROLE_ADMIN")) {
+		if (!imported && CurrentUser.has("ROLE_ADMIN")) {
     		throw new ApiException(
         		HttpStatus.FORBIDDEN,
         		"Администратор рассматривает заявки и не подаёт их"
@@ -196,19 +237,7 @@ public class ItemService {
 					HttpStatus.CONFLICT,
 					"Сначала необходимо пройти медосмотр с допуском к донации");
 		}
-		DonationRequest r = new DonationRequest();
-		r.setExternalCode(externalCode);
-		r.setDonor(d);
-		r.setDonationDate(in.donationDate());
-		r.setStatus("created");
-		r.setUrgent(in.urgent());
-		r.setPriorityScore(in.priorityScore());
-		r.setBloodVolumeGoal(in.bloodVolumeGoal());
-		r.setDescription(in.description());
-		applyTags(r, in.tags());
-		r = requests.save(r);
-		audit("CREATE", "DONATION_REQUEST", r.getId(), "Создана заявка " + r.getExternalCode());
-		return toDto(r);
+		return d;
 	}
 	public ItemDto update(UUID id, ItemRequest in) {
 		DonationRequest r = getEntity(id);

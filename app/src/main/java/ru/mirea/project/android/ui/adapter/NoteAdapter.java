@@ -3,6 +3,7 @@ package ru.mirea.project.android.ui.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,9 +19,13 @@ import ru.mirea.project.android.util.Formatters;
 
 public final class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder> {
     public interface Listener {
+        boolean canManageNote(NoteDto note);
+
         void onNoteClick(NoteDto note);
 
         void onNoteLongClick(NoteDto note);
+
+        void onNoteDeleteClick(NoteDto note);
     }
 
     private final Listener listener;
@@ -66,6 +71,7 @@ public final class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteView
         private final TextView time;
         private final TextView text;
         private final TextView pinned;
+        private final Button delete;
 
         NoteViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -73,6 +79,7 @@ public final class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteView
             time = itemView.findViewById(R.id.note_time);
             text = itemView.findViewById(R.id.note_text);
             pinned = itemView.findViewById(R.id.note_pinned);
+            delete = itemView.findViewById(R.id.note_delete);
         }
 
         void bind(NoteDto note) {
@@ -82,6 +89,8 @@ public final class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteView
             time.setText(Formatters.formatDateTime(note.createdAt));
             text.setText(note.text == null ? "" : note.text);
             pinned.setVisibility(note.pinned ? View.VISIBLE : View.GONE);
+            delete.setVisibility(listener.canManageNote(note) ? View.VISIBLE : View.GONE);
+            delete.setOnClickListener(view -> listener.onNoteDeleteClick(note));
             itemView.setOnClickListener(view -> listener.onNoteClick(note));
             itemView.setOnLongClickListener(view -> {
                 listener.onNoteLongClick(note);

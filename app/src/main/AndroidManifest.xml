@@ -46,6 +46,10 @@
                 android:exported="false"
                 android:windowSoftInputMode="adjustResize" />
         <activity
+                android:name="ru.mirea.project.android.ui.BloodBatchesActivity"
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize" />
+        <activity
                 android:name="ru.mirea.project.android.ui.MainActivity"
                 android:exported="false" />
         <activity

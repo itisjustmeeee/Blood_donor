@@ -25,7 +25,6 @@ import ru.mirea.project.android.R;
 import ru.mirea.project.android.model.DonationRequestDto;
 import ru.mirea.project.android.model.DonationRequestRequest;
 import ru.mirea.project.android.model.DonorDto;
-import ru.mirea.project.android.model.MedicalExaminationDto;
 import ru.mirea.project.android.model.TagDto;
 import ru.mirea.project.android.net.ApiClient;
 import ru.mirea.project.android.net.NetworkErrorHandler;
@@ -53,8 +52,6 @@ public final class EntityFormActivity extends AppCompatActivity {
     private boolean donorsLoaded;
     private boolean requestLoaded;
     private boolean donorSelfService;
-    private boolean examinationCheckComplete;
-    private boolean hasAcceptedExamination;
     private DonorDto currentDonor;
 
     @Override
@@ -229,7 +226,6 @@ public final class EntityFormActivity extends AppCompatActivity {
                 donors.add(currentDonor);
                 donorsLoaded = true;
                 requestLoaded = true;
-                checkAcceptedExamination();
                 updateSaveButton();
             }
 
@@ -354,57 +350,10 @@ public final class EntityFormActivity extends AppCompatActivity {
     }
 
     private void updateSaveButton() {
-        saveButton.setEnabled(donorsLoaded && requestLoaded && !donors.isEmpty()
-                && (!donorSelfService
-                || examinationCheckComplete && hasAcceptedExamination));
-    }
-
-    private void checkAcceptedExamination() {
-        Call<List<MedicalExaminationDto>> call = ApiClient.getInstance(getApplicationContext())
-                .getApi()
-                .getMedicalExaminations(null);
-        enqueue(call, new Callback<List<MedicalExaminationDto>>() {
-            @Override
-            public void onResponse(
-                    @NonNull Call<List<MedicalExaminationDto>> finished,
-                    @NonNull Response<List<MedicalExaminationDto>> response
-            ) {
-                if (!isUsable()) {
-                    return;
-                }
-                if (!response.isSuccessful()) {
-                    showError(NetworkErrorHandler.fromResponse(response).getMessage());
-                    return;
-                }
-                List<MedicalExaminationDto> examinations = response.body();
-                hasAcceptedExamination = examinations != null && examinations.stream()
-                        .anyMatch(examination -> examination != null
-                                && currentDonor.id.equals(examination.donorId)
-                                && "accepted".equalsIgnoreCase(examination.admissionStatus));
-                examinationCheckComplete = true;
-                if (!hasAcceptedExamination) {
-                    showError(getString(R.string.form_exam_required));
-                }
-                updateSaveButton();
-            }
-
-            @Override
-            public void onFailure(
-                    @NonNull Call<List<MedicalExaminationDto>> finished,
-                    @NonNull Throwable error
-            ) {
-                if (!finished.isCanceled() && isUsable()) {
-                    showError(NetworkErrorHandler.fromException(error).getMessage());
-                }
-            }
-        });
+        saveButton.setEnabled(donorsLoaded && requestLoaded && !donors.isEmpty());
     }
 
     private void submitForm() {
-        if (donorSelfService && (!examinationCheckComplete || !hasAcceptedExamination)) {
-            showError(getString(R.string.form_exam_required));
-            return;
-        }
         String externalCode = externalCodeInput.getText().toString().trim();
         String donationDate = dateInput.getText().toString().trim();
         String volumeText = volumeInput.getText().toString().trim();
